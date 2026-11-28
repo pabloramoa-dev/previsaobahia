@@ -208,6 +208,11 @@ def demo_batidas(personagem):
     return snap, formato, fn(snap, False)
 
 
+def b_regiao(batidas, i):
+    return (i > 0 and batidas[i].get('par_regional') is not None
+            and batidas[i].get('par_regional') == batidas[i-1].get('par_regional'))
+
+
 def agrupar_cenas(batidas):
     """Batida -> cena do telão. A primeira fala sem cartão vira a ABERTURA;
     falas sem cartão seguidas viram uma FRASE só. Formatos sem CTA usam a última
@@ -231,7 +236,8 @@ def agrupar_cenas(batidas):
         tipos.append(k)
     cenas = []
     for i, k in enumerate(tipos):
-        juntar = cenas and cenas[-1]['tipo'] == k and k in ('frase', 'abertura', 'cta')
+        juntar = cenas and cenas[-1]['tipo'] == k and (k in ('frase', 'abertura', 'cta')
+            or (k == 'quadro' and b_regiao(batidas, i)))
         if juntar:
             cenas[-1]['batidas'].append(i)
         else:
@@ -294,18 +300,31 @@ def preparar(personagem, out, snapshot=None, formato='antes_de_sair', topico=Non
         snap, demo = snapshot, False
         batidas = prepare(snapshot, formato, topic=topico)['beats']
 
-    # 1) voz -> linha do tempo real (com o mesmo corte editorial do Manim)
-    segs = narrar(batidas, personagem, work)
+    # A dupla é opt-in por canal, mantendo o motor compartilhado.
+    dupla = not demo and bool(estado.carregar().get('boletim_dupla'))
+    if dupla:
+        from boletim_dupla import regionalizar
+        from comunicado_dupla import narrar as narrar_dupla
+        batidas = regionalizar(batidas, bloco_do_formato(snap, formato).get('locations') or [], personagem)
+
+    def sintetizar(bat):
+        if dupla:
+            segs_, pistas_, _ = narrar_dupla(bat, [b['quem'] for b in bat], work)
+            return segs_, pistas_
+        return narrar(bat, personagem, work), None
+
+    # 1) voz -> linha do tempo real
+    segs, pistas = sintetizar(batidas)
     if not demo:
         from src.previsao.editorial.duracao import cortar_para_janela
         duracoes = [s['fim'] - s['ini'] for s in segs]
-        restantes, cortadas = cortar_para_janela(batidas, duracoes)
+        restantes, cortadas = cortar_para_janela(batidas, duracoes, **({'teto': 68.0} if dupla else {}))
         if cortadas:
             print(f'[duracao] {sum(duracoes):.1f}s excede a janela; cortando {len(cortadas)} batida(s)')
             batidas = restantes
-            segs = narrar(batidas, personagem, work)
+            segs, pistas = sintetizar(batidas)
     gap = PRESETS[personagem]['gap']
-    tempos = [(round(s['ini'], 3), round(max(s['ini'] + 0.2, s['fim'] - gap), 3)) for s in segs]
+    tempos = [(round(s['ini'], 3), round(max(s['ini'] + 0.2, s.get('fim_fala', s['fim'] - gap)), 3)) for s in segs]
     dur = round(segs[-1]['fim'] + CAUDA, 2)
 
     narr = work / 'narracao.wav'
@@ -319,7 +338,10 @@ def preparar(personagem, out, snapshot=None, formato='antes_de_sair', topico=Non
         print(f'  [{b["tipo"]:8s}] {tempos[i][0]:5.2f}-{tempos[i][1]:5.2f}s  {b["fala"]}')
 
     # 2) lip sync pela energia do áudio (mesmo algoritmo do Manim)
-    cues = gerar_cues(x / (np.abs(x).max() or 1), sr, fps=30)
+    def boca(pista):
+        pista = np.pad(pista, (0, max(0, int(dur * sr) - len(pista))))[:int(dur * sr)]
+        return gerar_cues(pista / (np.abs(pista).max() or 1), sr, fps=30)
+    cues = boca(pistas[personagem] if dupla else x)
 
     # 3) cenas, cortes e trilha
     cenas = agrupar_cenas(batidas)
@@ -362,10 +384,21 @@ def preparar(personagem, out, snapshot=None, formato='antes_de_sair', topico=Non
         'capa_s': momento_da_capa(cenas, cortes, dur),
         'boca': [[c['start'], c['value']] for c in cues],
     }
+    if dupla:
+        outro = 'bia' if personagem == 'bira' else 'bira'
+        pacote['boletim_dupla'] = True
+        pacote['meta'] = {'apresenta': personagem, 'outro': outro, 'selo': 'PREVISÃO', 'ticker': []}
+        pacote['falantes'] = [b['quem'] for b in batidas]
+        pacote['boca2'] = [[c['start'], c['value']] for c in boca(pistas[outro])]
     (BUILD / 'pacote.json').write_text(json.dumps(pacote, ensure_ascii=False, indent=1), encoding='utf-8')
     from compor import compor, sincronizar_marca
     sincronizar_marca()   # card "Seguir" e avatar sempre com a marca deste canal
-    (AQUI / 'index.html').write_text(compor(pacote), encoding='utf-8')
+    if dupla:
+        from comunicado_dupla import html_comunicado
+        html = html_comunicado(pacote, pacote['falantes'], pacote['boca2'], {})
+    else:
+        html = compor(pacote)
+    (AQUI / 'index.html').write_text(html, encoding='utf-8')
     print(f'index.html pronto — {dur:.1f}s, {len(cenas)} cenas: '
           f'{" > ".join(c["tipo"] for c in cenas)} | transições: {", ".join(trans)}')
     return pacote, batidas, segs, work
@@ -426,7 +459,8 @@ def entregar(personagem, out, pacote, batidas, segs, work):
          '-c:v', 'libx264', '-profile:v', 'main', '-crf', '24', '-pix_fmt', 'yuv420p',
          '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart',
          out.with_name(out.stem + '_preview_720p.mp4')])
-    run([sys.executable, 'scripts/qa_video.py', out], cwd=RAIZ)
+    qa_env = dict(os.environ, QA_DUR_MAX='70') if pacote.get('boletim_dupla') else None
+    run([sys.executable, 'scripts/qa_video.py', out], cwd=RAIZ, **({'env': qa_env} if qa_env else {}))
     run(['ffmpeg', '-y', '-v', 'error', '-ss', '2', '-i', out, '-frames:v', '1', out.with_suffix('.png')])
     # Capa da grade: CAPA.jpg + capa_ms.txt na mesma pasta do MP4.
     capa_s = pacote.get('capa_s') or 2
@@ -441,6 +475,8 @@ def entregar(personagem, out, pacote, batidas, segs, work):
                 'estilo': 'hyperframes-estudio', 'motor_video': 'hyperframes',
                 'hyperframes_version': VERSAO_HF, 'demo': pacote['demo'],
                 'formato': pacote['formato'], 'ceu': pacote['ceu'],
+                'boletim_dupla': bool(pacote.get('boletim_dupla')),
+                'apresentadores': ['bira', 'bia'] if pacote.get('boletim_dupla') else [personagem],
                 'cenas': [c['tipo'] for c in pacote['cenas']],
                 'direcao_expressiva': bool(pacote.get('direcao')),
                 'gestos': sorted({p['gesto'] for p in pacote.get('direcao',[])}),

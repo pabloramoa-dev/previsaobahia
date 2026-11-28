@@ -1,3 +1,4 @@
+boletim_dupla: true
 # Identidade do canal. Gerado por scripts/novo_estado.py no repositorio-modelo.
 # Pode ser editado a mao; rode `python -m scripts.validar_estado` depois.
 versao: 1
