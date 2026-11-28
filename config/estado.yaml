@@ -1,85 +1,1025 @@
-# Identidade do canal. E o UNICO arquivo, junto com locais.yaml, que muda de um
-# estado para outro. Gerado por scripts/novo_estado.py; pode ser editado a mao.
-# Este e o estado de referencia do modelo (o canal que deu origem ao motor).
+# Identidade do canal. Gerado por scripts/novo_estado.py no repositorio-modelo.
+# Pode ser editado a mao; rode `python -m scripts.validar_estado` depois.
 versao: 1
-uf: RJ
-nome: "Rio de Janeiro"
-curto: "Rio"              # como o roteiro chama o lugar
-artigo: "o"               # o / a / os / as / "" -> "no Rio", "na Bahia", "em Minas"
-regiao_id: rio_metropolitano
-marca: "PREVISÃO RJ"
-marca_falada: "Previsão RJ"
-handle: previsaorj        # sem arroba, minusculas
-slogan: "O tempo do Rio para decidir seu dia."
-repo: "pabloramoa-dev/previsao-rj"
-
-fuso_utc: -3              # tem de ser igual ao FUSO_UTC dos workflows
-timezone: "America/Sao_Paulo"
-
-# Ponto fora deste retangulo e erro de cadastro e derruba a carga.
-recorte: {lat_min: -23.15, lat_max: -22.60, lon_min: -43.80, lon_max: -42.95}
-
-litoral: true             # false desliga o formato "vai dar praia" e a coleta de mar
-cenario: rio              # desenho do telao em hyperframes/cenarios.py
-
+uf: BA
+nome: Bahia
+curto: Bahia
+artigo: a
+regiao_id: estado_ba
+marca: PREVISÃO BAHIA
+marca_falada: Previsão Bahia
+handle: previsaobahia
+slogan: O tempo da Bahia para decidir seu dia.
+repo: pabloramoa-dev/previsaobahia
+fuso_utc: -3
+timezone: America/Bahia
+recorte:
+  lat_min: -18.38
+  lat_max: -8.42
+  lon_min: -46.09
+  lon_max: -37.31
+litoral: true
+cenario: litoral
+ticker: BAHIA
 titulos:
-  antes_de_sair: "RIO ANTES DE SAIR"
-  amanha_no_estado: "AMANHÃ NO RIO"
-
+  antes_de_sair: BAHIA ANTES DE SAIR
+  amanha_no_estado: AMANHÃ NA BAHIA
 apresentadores:
-  bira: {cargo: "TEMPO NO RIO E REGIÃO"}
-  bia: {cargo: "O TEMPO DE AMANHÃ NO RIO"}
-
+  bira:
+    cargo: TEMPO NA BAHIA
+  bia:
+    cargo: O TEMPO DE AMANHÃ NA BAHIA
 hashtags:
-  padrao: "#PrevisaoRJ #RioDeJaneiro #TempoRJ"
-  antes_de_sair: "#PrevisaoRJ #RioDeJaneiro #TempoRJ"
-  chove_onde: "#PrevisaoRJ #ChuvaNoRio #TempoRJ"
-  fim_de_semana: "#PrevisaoRJ #FimDeSemana #RioDeJaneiro"
-  vai_dar_praia: "#PrevisaoRJ #PraiaNoRio #RioDeJaneiro"
-  vai_ao_jogo: "#PrevisaoRJ #RioDeJaneiro #TempoRJ"
-  amanha_no_estado: "#PrevisaoRJ #TempoAmanha #RioDeJaneiro"
-
+  padrao: '#PrevisaoBA #Bahia #TempoBA'
+  antes_de_sair: '#PrevisaoBA #Bahia #TempoBA'
+  chove_onde: '#PrevisaoBA #ChuvaBA #TempoBA'
+  fim_de_semana: '#PrevisaoBA #FimDeSemana #Bahia'
+  vai_dar_praia: '#PrevisaoBA #Praia #Bahia'
+  vai_ao_jogo: '#PrevisaoBA #Bahia #TempoBA'
+  amanha_no_estado: '#PrevisaoBA #TempoAmanha #Bahia'
 legenda:
-  abrangencia: "no Rio, Niterói e Baixada"   # "Seu fim de semana ..."
-  unidade: "bairro"                           # "muda de bairro para bairro"
-
-# As seis linhas do quadro de todo Reel. `ids` em ordem de preferencia;
-# `zonas` e a reserva quando nenhum id preferido veio na coleta.
+  abrangencia: na Bahia
+  unidade: cidade
+formatos_desligados:
+- vai_ao_jogo
 regioes:
-  - rotulo: "Niterói"
-    ids: [icarai, niteroi_centro, piratininga, sao_francisco, charitas, camboinhas, itaipu, itacoatiara]
-    zonas: [niteroi_baia, niteroi_oceanica]
-  - rotulo: "Centro do Rio"
-    ids: [centro_rio, lapa, gloria, saude_gamboa]
-    zonas: [centro]
-  - rotulo: "Zona Sul"
-    ids: [copacabana, ipanema, botafogo, flamengo, leblon, urca]
-    zonas: [zona_sul]
-  - rotulo: "Zona Norte"
-    ids: [meier, madureira, iraja, penha, ilha_do_governador]
-    zonas: [zona_norte]
-  - rotulo: "Baixada"
-    ids: [duque_de_caxias, nova_iguacu, sao_joao_de_meriti, belford_roxo, nilopolis, mesquita]
-    zonas: [baixada]
-  - rotulo: "Campo Grande"
-    ids: [campo_grande]
-    zonas: []
-
-# Na fala, o nome curto: o cartao ja mostra o rotulo completo.
-falado:
-  "Centro do Rio": "Centro"
-
-# Lugar que pede artigo. Nome fora das listas fica com "em".
+- rotulo: Litoral Norte
+  ids:
+  - salvador
+  - alagoinhas
+  - camacari
+  - acajutiba
+  - candeias
+  - apora
+  - dias_d_avila
+  - aracas
+  - itaparica
+  - aramari
+  - lauro_de_freitas
+  - cardeal_da_silva
+  - madre_de_deus
+  - catu
+  - mata_de_sao_joao
+  - conde
+  - pojuca
+  - crisopolis
+  - sao_francisco_do_conde
+  - entre_rios
+  - sao_sebastiao_do_passe
+  - esplanada
+  - simoes_filho
+  - inhambupe
+  - vera_cruz
+  - itanagra
+  - itapicuru
+  - jandaira
+  - olindina
+  - ouricangas
+  - pedrao
+  - rio_real
+  - satiro_dias
+  zonas:
+  - z_litoral_norte
+- rotulo: Feira e Recôncavo
+  ids:
+  - feira_de_santana
+  - santo_antonio_de_jesus
+  - ipira
+  - itaberaba
+  - amargosa
+  - agua_fria
+  - cabaceiras_do_paraguacu
+  - baixa_grande
+  - boa_vista_do_tupim
+  - brejoes
+  - amelia_rodrigues
+  - cachoeira
+  - capela_do_alto_alegre
+  - iacu
+  - cravolandia
+  - anguera
+  - castro_alves
+  - capim_grosso
+  - ibiquera
+  - elisio_medrado
+  - antonio_cardoso
+  - conceicao_do_almeida
+  - gaviao
+  - itatim
+  - irajuba
+  - conceicao_da_feira
+  - cruz_das_almas
+  - mairi
+  - lajedinho
+  - itaquara
+  - conceicao_do_jacuipe
+  - dom_macedo_costa
+  - nova_fatima
+  - macajuba
+  - itirucu
+  - coracao_de_maria
+  - governador_mangabeira
+  - pe_de_serra
+  - mundo_novo
+  - jaguaquara
+  - ipecaeta
+  - maragogipe
+  - pintadas
+  - piritiba
+  - jiquirica
+  - irara
+  - muniz_ferreira
+  - quixabeira
+  - rafael_jambeiro
+  - lafaiete_coutinho
+  - santa_barbara
+  - muritiba
+  - riachao_do_jacuipe
+  - ruy_barbosa
+  - laje
+  - santanopolis
+  - nazare
+  - sao_jose_do_jacuipe
+  - santa_teresinha
+  - lajedo_do_tabocal
+  - santo_estevao
+  - salinas_da_margarida
+  - serra_preta
+  - tapiramuta
+  - maracas
+  - sao_goncalo_dos_campos
+  - santo_amaro
+  - varzea_da_roca
+  - milagres
+  - tanquinho
+  - sao_felix
+  - varzea_do_poco
+  - mutuipe
+  - teodoro_sampaio
+  - sao_felipe
+  - nova_itarana
+  - terra_nova
+  - sapeacu
+  - planaltino
+  - saubara
+  - santa_ines
+  - varzedo
+  - sao_miguel_das_matas
+  - ubaira
+  zonas:
+  - z_feira_e_reconcavo
+- rotulo: Litoral Sul
+  ids:
+  - ilheus
+  - valenca
+  - porto_seguro
+  - teixeira_de_freitas
+  - almadina
+  - aratuipe
+  - belmonte
+  - alcobaca
+  - arataca
+  - cairu
+  - eunapolis
+  - caravelas
+  - aurelino_leal
+  - camamu
+  - guaratinga
+  - ibirapua
+  - barro_preto
+  - gandu
+  - itabela
+  - itamaraju
+  - buerarema
+  - ibirapitanga
+  - itagimirim
+  - itanhem
+  - camacan
+  - igrapiuna
+  - itapebi
+  - jucurucu
+  - canavieiras
+  - itubera
+  - santa_cruz_cabralia
+  - lajedao
+  - coaraci
+  - jaguaripe
+  - medeiros_neto
+  - floresta_azul
+  - nilo_pecanha
+  - mucuri
+  - ibicarai
+  - pirai_do_norte
+  - nova_vicosa
+  - itabuna
+  - presidente_tancredo_neves
+  - prado
+  - itacare
+  - taperoa
+  - vereda
+  - itaju_do_colonia
+  - teolandia
+  - itajuipe
+  - wenceslau_guimaraes
+  - itape
+  - itapitanga
+  - jussari
+  - marau
+  - mascote
+  - pau_brasil
+  - santa_luzia
+  - sao_jose_da_vitoria
+  - ubaitaba
+  - una
+  - urucuca
+  zonas:
+  - z_litoral_sul
+- rotulo: Sudoeste e Chapada
+  ids:
+  - vitoria_da_conquista
+  - itapetinga
+  - jequie
+  - lencois
+  - guanambi
+  - macaubas
+  - anage
+  - caatiba
+  - aiquara
+  - abaira
+  - brumado
+  - boquira
+  - aracatu
+  - firmino_alves
+  - apuarema
+  - andarai
+  - cacule
+  - botupora
+  - barra_do_choca
+  - ibicui
+  - barra_do_rocha
+  - barra_da_estiva
+  - caetite
+  - caturama
+  - belo_campo
+  - iguai
+  - boa_nova
+  - boninal
+  - candiba
+  - erico_cardoso
+  - bom_jesus_da_serra
+  - itambe
+  - dario_meira
+  - bonito
+  - contendas_do_sincora
+  - ibipitanga
+  - caetanos
+  - itarantim
+  - gongogi
+  - ibicoara
+  - dom_basilio
+  - paramirim
+  - candido_sales
+  - itororo
+  - ibirataia
+  - ibitiara
+  - ibiassuce
+  - rio_do_pires
+  - caraibas
+  - macarani
+  - ipiau
+  - iramaia
+  - ituacu
+  - condeuba
+  - maiquinique
+  - itagi
+  - iraquara
+  - iuiu
+  - cordeiros
+  - nova_canaa
+  - itagiba
+  - itaete
+  - lagoa_real
+  - encruzilhada
+  - potiragua
+  - itamari
+  - jussiape
+  - livramento_de_nossa_senhora
+  - guajeru
+  - santa_cruz_da_vitoria
+  - jitauna
+  - marcionilio_souza
+  - malhada_de_pedras
+  - jacaraci
+  - manoel_vitorino
+  - morro_do_chapeu
+  - palmas_de_monte_alto
+  - licinio_de_almeida
+  - nova_ibia
+  - mucuge
+  - pindai
+  - maetinga
+  - ubata
+  - nova_redencao
+  - rio_do_antonio
+  - mirante
+  - novo_horizonte
+  - sebastiao_laranjeiras
+  - mortugaba
+  - palmeiras
+  - tanhacu
+  - piripa
+  - piata
+  - tanque_novo
+  - planalto
+  - rio_de_contas
+  - urandi
+  - pocoes
+  - seabra
+  - presidente_janio_quadros
+  - souto_soares
+  - ribeirao_do_largo
+  - utinga
+  - tremedal
+  - wagner
+  zonas:
+  - z_sudoeste_e_chapada
+- rotulo: Oeste
+  ids:
+  - barreiras
+  - santa_maria_da_vitoria
+  - bom_jesus_da_lapa
+  - angical
+  - brejolandia
+  - barra
+  - baianopolis
+  - canapolis
+  - brotas_de_macaubas
+  - buritirama
+  - cocos
+  - carinhanha
+  - catolandia
+  - coribe
+  - feira_da_mata
+  - cotegipe
+  - correntina
+  - ibotirama
+  - cristopolis
+  - jaborandi
+  - igapora
+  - formosa_do_rio_preto
+  - santana
+  - malhada
+  - luis_eduardo_magalhaes
+  - sao_felix_do_coribe
+  - matina
+  - mansidao
+  - serra_dourada
+  - morpara
+  - riachao_das_neves
+  - tabocas_do_brejo_velho
+  - muquem_de_sao_francisco
+  - santa_rita_de_cassia
+  - oliveira_dos_brejinhos
+  - sao_desiderio
+  - paratinga
+  - wanderley
+  - riacho_de_santana
+  - serra_do_ramalho
+  - sitio_do_mato
+  zonas:
+  - z_oeste
+- rotulo: Norte e Sertão
+  ids:
+  - juazeiro
+  - paulo_afonso
+  - senhor_do_bonfim
+  - jacobina
+  - irece
+  - serrinha
+  - euclides_da_cunha
+  - campo_alegre_de_lourdes
+  - abare
+  - andorinha
+  - caem
+  - america_dourada
+  - araci
+  - adustina
+  - canudos
+  - chorrocho
+  - antonio_goncalves
+  - miguel_calmon
+  - barra_do_mendes
+  - barrocas
+  - antas
+  - casa_nova
+  - gloria
+  - caldeirao_grande
+  - mirangaba
+  - barro_alto
+  - biritinga
+  - banzae
+  - curaca
+  - macurure
+  - campo_formoso
+  - ourolandia
+  - cafarnaum
+  - candeal
+  - cicero_dantas
+  - pilao_arcado
+  - rodelas
+  - filadelfia
+  - saude
+  - canarana
+  - cansancao
+  - cipo
+  - remanso
+  - jaguarari
+  - serrolandia
+  - central
+  - conceicao_do_coite
+  - coronel_joao_sa
+  - sento_se
+  - pindobacu
+  - umburanas
+  - gentio_do_ouro
+  - ichu
+  - fatima
+  - sobradinho
+  - ponto_novo
+  - varzea_nova
+  - ibipeba
+  - itiuba
+  - heliopolis
+  - uaua
+  - ibitita
+  - lamarao
+  - jeremoabo
+  - ipupiara
+  - monte_santo
+  - nova_soure
+  - itaguacu_da_bahia
+  - nordestina
+  - novo_triunfo
+  - joao_dourado
+  - queimadas
+  - paripiranga
+  - jussara
+  - quijingue
+  - pedro_alexandre
+  - lapao
+  - retirolandia
+  - ribeira_do_amparo
+  - mulungu_do_morro
+  - santaluz
+  - ribeira_do_pombal
+  - presidente_dutra
+  - sao_domingos
+  - santa_brigida
+  - uibai
+  - teofilandia
+  - sitio_do_quinto
+  - sao_gabriel
+  - tucano
+  - xique_xique
+  - valente
+  zonas:
+  - z_norte_e_sertao
+falado: {}
 preposicoes:
-  "na": ["Barra da Tijuca", "Tijuca", "Glória", "Lapa", "Penha", "Urca",
-       "Ilha do Governador", "Freguesia", "Taquara", "Vila Isabel", "Saúde e Gamboa"]
-  "no": ["Centro", "Centro de Niterói", "Méier", "Maracanã", "Flamengo", "Leblon",
-       "Grajaú", "Joá", "Pechincha", "Recreio dos Bandeirantes", "Recreio",
-       "Alto da Boa Vista", "Nilton Santos", "Rio", "Rio de Janeiro"]
-  "nas": ["Barcas - Niterói", "Barcas - Praça XV"]
-  "nos": []
-
-# Gancho hiperlocal por dia da semana de publicacao (0 = segunda). Opcional.
-destaques_semana:
-  - {dias: [0, 3], id: sao_goncalo, onde: "em São Gonçalo", selo: "SÃO GONÇALO"}
-  - {dias: [1, 5], id: icarai, onde: "em Icaraí, Niterói", selo: "ICARAÍ · NITERÓI"}
+  na:
+  - Bahia
+  'no': []
+  nas: []
+  nos: []
+destaques_semana: []
+rotacao_territorial: true
+territorios:
+- nome: Irecê
+  ids:
+  - irece
+  - america_dourada
+  - barra_do_mendes
+  - barro_alto
+  - cafarnaum
+  - canarana
+  - central
+  - gentio_do_ouro
+  - ibipeba
+  - ibitita
+  - ipupiara
+  - itaguacu_da_bahia
+  - joao_dourado
+  - jussara
+  - lapao
+  - mulungu_do_morro
+  - presidente_dutra
+  - uibai
+  - sao_gabriel
+  - xique_xique
+- nome: Velho Chico
+  ids:
+  - bom_jesus_da_lapa
+  - barra
+  - brotas_de_macaubas
+  - carinhanha
+  - feira_da_mata
+  - ibotirama
+  - igapora
+  - malhada
+  - matina
+  - morpara
+  - muquem_de_sao_francisco
+  - oliveira_dos_brejinhos
+  - paratinga
+  - riacho_de_santana
+  - serra_do_ramalho
+  - sitio_do_mato
+- nome: Chapada Diamantina
+  ids:
+  - lencois
+  - abaira
+  - andarai
+  - barra_da_estiva
+  - boninal
+  - bonito
+  - ibicoara
+  - ibitiara
+  - iramaia
+  - iraquara
+  - itaete
+  - jussiape
+  - marcionilio_souza
+  - morro_do_chapeu
+  - mucuge
+  - nova_redencao
+  - novo_horizonte
+  - palmeiras
+  - piata
+  - rio_de_contas
+  - seabra
+  - souto_soares
+  - utinga
+  - wagner
+- nome: Sisal
+  ids:
+  - serrinha
+  - araci
+  - barrocas
+  - biritinga
+  - candeal
+  - cansancao
+  - conceicao_do_coite
+  - ichu
+  - itiuba
+  - lamarao
+  - monte_santo
+  - nordestina
+  - queimadas
+  - quijingue
+  - retirolandia
+  - santaluz
+  - sao_domingos
+  - teofilandia
+  - tucano
+  - valente
+- nome: Litoral Sul
+  ids:
+  - ilheus
+  - almadina
+  - arataca
+  - aurelino_leal
+  - barro_preto
+  - buerarema
+  - camacan
+  - canavieiras
+  - coaraci
+  - floresta_azul
+  - ibicarai
+  - itabuna
+  - itacare
+  - itaju_do_colonia
+  - itajuipe
+  - itape
+  - itapitanga
+  - jussari
+  - marau
+  - mascote
+  - pau_brasil
+  - santa_luzia
+  - sao_jose_da_vitoria
+  - ubaitaba
+  - una
+  - urucuca
+- nome: Baixo Sul
+  ids:
+  - valenca
+  - aratuipe
+  - cairu
+  - camamu
+  - gandu
+  - ibirapitanga
+  - igrapiuna
+  - itubera
+  - jaguaripe
+  - nilo_pecanha
+  - pirai_do_norte
+  - presidente_tancredo_neves
+  - taperoa
+  - teolandia
+  - wenceslau_guimaraes
+- nome: Extremo Sul
+  ids:
+  - teixeira_de_freitas
+  - alcobaca
+  - caravelas
+  - ibirapua
+  - itamaraju
+  - itanhem
+  - jucurucu
+  - lajedao
+  - medeiros_neto
+  - mucuri
+  - nova_vicosa
+  - prado
+  - vereda
+- nome: Médio Sudoeste da Bahia
+  ids:
+  - itapetinga
+  - caatiba
+  - firmino_alves
+  - ibicui
+  - iguai
+  - itambe
+  - itarantim
+  - itororo
+  - macarani
+  - maiquinique
+  - nova_canaa
+  - potiragua
+  - santa_cruz_da_vitoria
+- nome: Vale do Jiquiriçá
+  ids:
+  - amargosa
+  - brejoes
+  - cravolandia
+  - elisio_medrado
+  - irajuba
+  - itaquara
+  - itirucu
+  - jaguaquara
+  - jiquirica
+  - lafaiete_coutinho
+  - laje
+  - lajedo_do_tabocal
+  - maracas
+  - milagres
+  - mutuipe
+  - nova_itarana
+  - planaltino
+  - santa_ines
+  - sao_miguel_das_matas
+  - ubaira
+- nome: Sertão do São Francisco
+  ids:
+  - juazeiro
+  - campo_alegre_de_lourdes
+  - canudos
+  - casa_nova
+  - curaca
+  - pilao_arcado
+  - remanso
+  - sento_se
+  - sobradinho
+  - uaua
+- nome: Bacia do Rio Grande
+  ids:
+  - barreiras
+  - angical
+  - baianopolis
+  - buritirama
+  - catolandia
+  - cotegipe
+  - cristopolis
+  - formosa_do_rio_preto
+  - luis_eduardo_magalhaes
+  - mansidao
+  - riachao_das_neves
+  - santa_rita_de_cassia
+  - sao_desiderio
+  - wanderley
+- nome: Bacia do Paramirim
+  ids:
+  - macaubas
+  - boquira
+  - botupora
+  - caturama
+  - erico_cardoso
+  - ibipitanga
+  - paramirim
+  - rio_do_pires
+- nome: Sertão Produtivo
+  ids:
+  - guanambi
+  - brumado
+  - cacule
+  - caetite
+  - candiba
+  - contendas_do_sincora
+  - dom_basilio
+  - ibiassuce
+  - ituacu
+  - iuiu
+  - lagoa_real
+  - livramento_de_nossa_senhora
+  - malhada_de_pedras
+  - palmas_de_monte_alto
+  - pindai
+  - rio_do_antonio
+  - sebastiao_laranjeiras
+  - tanhacu
+  - tanque_novo
+  - urandi
+- nome: Piemonte do Paraguaçu
+  ids:
+  - itaberaba
+  - boa_vista_do_tupim
+  - iacu
+  - ibiquera
+  - itatim
+  - lajedinho
+  - macajuba
+  - mundo_novo
+  - piritiba
+  - rafael_jambeiro
+  - ruy_barbosa
+  - santa_teresinha
+  - tapiramuta
+- nome: Bacia do Jacuípe
+  ids:
+  - ipira
+  - baixa_grande
+  - capela_do_alto_alegre
+  - capim_grosso
+  - gaviao
+  - mairi
+  - nova_fatima
+  - pe_de_serra
+  - pintadas
+  - quixabeira
+  - riachao_do_jacuipe
+  - sao_jose_do_jacuipe
+  - serra_preta
+  - varzea_da_roca
+  - varzea_do_poco
+- nome: Piemonte da Diamantina
+  ids:
+  - jacobina
+  - caem
+  - miguel_calmon
+  - mirangaba
+  - ourolandia
+  - saude
+  - serrolandia
+  - umburanas
+  - varzea_nova
+- nome: Semiárido Nordeste II
+  ids:
+  - euclides_da_cunha
+  - adustina
+  - antas
+  - banzae
+  - cicero_dantas
+  - cipo
+  - coronel_joao_sa
+  - fatima
+  - heliopolis
+  - jeremoabo
+  - nova_soure
+  - novo_triunfo
+  - paripiranga
+  - pedro_alexandre
+  - ribeira_do_amparo
+  - ribeira_do_pombal
+  - santa_brigida
+  - sitio_do_quinto
+- nome: Litoral Norte e Agreste Baiano
+  ids:
+  - alagoinhas
+  - acajutiba
+  - apora
+  - aracas
+  - aramari
+  - cardeal_da_silva
+  - catu
+  - conde
+  - crisopolis
+  - entre_rios
+  - esplanada
+  - inhambupe
+  - itanagra
+  - itapicuru
+  - jandaira
+  - olindina
+  - ouricangas
+  - pedrao
+  - rio_real
+  - satiro_dias
+- nome: Portal do Sertão
+  ids:
+  - feira_de_santana
+  - agua_fria
+  - amelia_rodrigues
+  - anguera
+  - antonio_cardoso
+  - conceicao_da_feira
+  - conceicao_do_jacuipe
+  - coracao_de_maria
+  - ipecaeta
+  - irara
+  - santa_barbara
+  - santanopolis
+  - santo_estevao
+  - sao_goncalo_dos_campos
+  - tanquinho
+  - teodoro_sampaio
+  - terra_nova
+- nome: Sudoeste Baiano
+  ids:
+  - vitoria_da_conquista
+  - anage
+  - aracatu
+  - barra_do_choca
+  - belo_campo
+  - bom_jesus_da_serra
+  - caetanos
+  - candido_sales
+  - caraibas
+  - condeuba
+  - cordeiros
+  - encruzilhada
+  - guajeru
+  - jacaraci
+  - licinio_de_almeida
+  - maetinga
+  - mirante
+  - mortugaba
+  - piripa
+  - planalto
+  - pocoes
+  - presidente_janio_quadros
+  - ribeirao_do_largo
+  - tremedal
+- nome: Recôncavo
+  ids:
+  - santo_antonio_de_jesus
+  - cabaceiras_do_paraguacu
+  - cachoeira
+  - castro_alves
+  - conceicao_do_almeida
+  - cruz_das_almas
+  - dom_macedo_costa
+  - governador_mangabeira
+  - maragogipe
+  - muniz_ferreira
+  - muritiba
+  - nazare
+  - salinas_da_margarida
+  - santo_amaro
+  - sao_felix
+  - sao_felipe
+  - sapeacu
+  - saubara
+  - varzedo
+- nome: Médio Rio de Contas
+  ids:
+  - jequie
+  - aiquara
+  - apuarema
+  - barra_do_rocha
+  - boa_nova
+  - dario_meira
+  - gongogi
+  - ibirataia
+  - ipiau
+  - itagi
+  - itagiba
+  - itamari
+  - jitauna
+  - manoel_vitorino
+  - nova_ibia
+  - ubata
+- nome: Bacia do Rio Corrente
+  ids:
+  - santa_maria_da_vitoria
+  - brejolandia
+  - canapolis
+  - cocos
+  - coribe
+  - correntina
+  - jaborandi
+  - santana
+  - sao_felix_do_coribe
+  - serra_dourada
+  - tabocas_do_brejo_velho
+- nome: Itaparica
+  ids:
+  - paulo_afonso
+  - abare
+  - chorrocho
+  - gloria
+  - macurure
+  - rodelas
+- nome: Piemonte Norte do Itapicuru
+  ids:
+  - senhor_do_bonfim
+  - andorinha
+  - antonio_goncalves
+  - caldeirao_grande
+  - campo_formoso
+  - filadelfia
+  - jaguarari
+  - pindobacu
+  - ponto_novo
+- nome: Metropolitano de Salvador
+  ids:
+  - salvador
+  - camacari
+  - candeias
+  - dias_d_avila
+  - itaparica
+  - lauro_de_freitas
+  - madre_de_deus
+  - mata_de_sao_joao
+  - pojuca
+  - sao_francisco_do_conde
+  - sao_sebastiao_do_passe
+  - simoes_filho
+  - vera_cruz
+- nome: Costa do Descobrimento
+  ids:
+  - porto_seguro
+  - belmonte
+  - eunapolis
+  - guaratinga
+  - itabela
+  - itagimirim
+  - itapebi
+  - santa_cruz_cabralia
+regioes_editoriais:
+- nome: Grande Salvador
+  territorios:
+  - Metropolitano de Salvador
+- nome: Litoral Norte
+  territorios:
+  - Litoral Norte e Agreste Baiano
+- nome: Recôncavo
+  territorios:
+  - Recôncavo
+- nome: Feira e Portal do Sertão
+  territorios:
+  - Portal do Sertão
+- nome: Sisal e Nordeste
+  territorios:
+  - Sisal
+  - Semiárido Nordeste II
+- nome: Baixo Sul
+  territorios:
+  - Baixo Sul
+- nome: Litoral Sul
+  territorios:
+  - Litoral Sul
+- nome: Costa do Descobrimento
+  territorios:
+  - Costa do Descobrimento
+- nome: Extremo Sul
+  territorios:
+  - Extremo Sul
+- nome: Sudoeste e Vales
+  territorios:
+  - Sudoeste Baiano
+  - Médio Sudoeste da Bahia
+  - Médio Rio de Contas
+  - Vale do Jiquiriçá
+- nome: Chapada Diamantina
+  territorios:
+  - Chapada Diamantina
+  - Piemonte do Paraguaçu
+- nome: Centro-Norte
+  territorios:
+  - Irecê
+  - Piemonte da Diamantina
+  - Bacia do Jacuípe
+- nome: Oeste
+  territorios:
+  - Bacia do Rio Grande
+  - Bacia do Rio Corrente
+- nome: Médio São Francisco
+  territorios:
+  - Velho Chico
+  - Bacia do Paramirim
+  - Sertão Produtivo
+- nome: Norte e São Francisco
+  territorios:
+  - Sertão do São Francisco
+  - Itaparica
+  - Piemonte Norte do Itapicuru

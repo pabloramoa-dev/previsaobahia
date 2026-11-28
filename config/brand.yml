@@ -1,8 +1,8 @@
 brand:
-  name: PREVISÃO RJ
-  handle: '@previsaorj'
-  promise: O tempo do Rio para decidir seu dia.
-  timezone: America/Sao_Paulo
+  name: PREVISÃO BAHIA
+  handle: '@previsaobahia'
+  promise: O tempo da Bahia para decidir seu dia.
+  timezone: America/Bahia
   colors:
     ink: '#0B1F33'
     sky: '#5BB9F5'
