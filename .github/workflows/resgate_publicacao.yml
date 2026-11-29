@@ -6,10 +6,16 @@ name: Resgate de publicação
 # AUTOMATION_ENABLED=true (como no próprio modelo), não faz nada.
 on:
   workflow_dispatch:
+  # Revalida a publicação pendente ao atualizar a própria rotina de resgate.
+  push:
+    branches: [main]
+    paths: ['.github/workflows/resgate_publicacao.yml']
   # Disparo externo (cron-job.org): POST /dispatches {"event_type":"resgate"}.
   repository_dispatch:
     types: [resgate]
   schedule:
+    - cron: '50 9 * * *'   # 06:50 America/Bahia
+    - cron: '50 10 * * *'  # 07:50 America/Bahia
     - cron: '40 12 * * *'  # 09:40 America/Sao_Paulo
     - cron: '40 13 * * *'  # 10:40 America/Sao_Paulo
     - cron: '10 21 * * *'  # 18:10 America/Sao_Paulo
