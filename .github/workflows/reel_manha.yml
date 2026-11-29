@@ -125,17 +125,26 @@ jobs:
           hh, mm = (int(x) for x in os.environ['PRAZO'].split(':'))
           atrasado = not manual and agora > agora.replace(
               hour=hh, minute=mm, second=0, microsecond=0)
+          # Cron entregue após virar o dia não pode esperar horas pelo próximo turno.
+          ah, am = (int(x) for x in os.environ['ALVO'].split(':'))
+          inicio = agora.replace(hour=ah, minute=am, second=0, microsecond=0) - datetime.timedelta(minutes=45)
+          cedo_demais = not manual and agora < inicio
 
-          pular = 'sim' if ((ja and not ignorar) or atrasado) else 'nao'
+          pular = 'sim' if ((ja and not ignorar) or atrasado or cedo_demais) else 'nao'
           print(f'hoje={hoje} agora={agora:%H:%M} pular={pular} '
                 f'publicar={publicar} publicacoes_hoje={len(ja)} '
-                f'fora_do_prazo={atrasado}')
+                f'fora_do_prazo={atrasado} cedo_demais={cedo_demais}')
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as saida:
               saida.write(f'pular={pular}\n')
               saida.write(f'publicar={str(publicar).lower()}\n')
 
           resumo = pathlib.Path(os.environ['GITHUB_STEP_SUMMARY'])
-          if atrasado and not ja:
+          if cedo_demais and not ja:
+              resumo.write_text(
+                  f'### Disparo fora da janela às {agora:%H:%M}\n\n'
+                  'Execução encerrada sem renderizar nem aguardar o próximo turno.\n',
+                  encoding='utf-8')
+          elif atrasado and not ja:
               resumo.write_text(
                   f'### Disparo às {agora:%H:%M}, depois do prazo ({os.environ["PRAZO"]})\n\n'
                   'Nada foi preparado nem publicado. Para publicar mesmo assim, '
