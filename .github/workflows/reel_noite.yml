@@ -280,13 +280,20 @@ jobs:
 
       # ---------------------------------------------------------- publicação
 
+      - name: Conferir intervalo após a conexão do Instagram
+        if: steps.pauta.outputs.seguir == 'sim'
+        id: janela_ig
+        env:
+          IG_CONNECTED_AT: ${{ vars.IG_CONNECTED_AT }}
+        run: python3 -m scripts.janela_instagram
+
       # O vídeo já está pronto e guardado no artifact: aqui só se espera a hora.
       - name: Aguardar o horário de publicar (ALVO)
-        if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' && github.event_name != 'workflow_dispatch' }}
+        if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' && steps.janela_ig.outputs.liberada == 'true' && github.event_name != 'workflow_dispatch' }}
         run: python -m scripts.aguardar_horario publicar --alvo "$ALVO"
 
       - name: Verificar Meta e conta de destino
-        if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' }}
+        if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' && steps.janela_ig.outputs.liberada == 'true' }}
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -295,7 +302,7 @@ jobs:
         run: python -c "from src.previsao.publish.instagram import verify_destination; print('destino:',verify_destination().get('username'))"
 
       - name: Exigir repositório público para o Release que a Meta vai baixar
-        if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' }}
+        if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' && steps.janela_ig.outputs.liberada == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -303,7 +310,7 @@ jobs:
           test "$V" = "PUBLIC" || { echo "PUBLICAÇÃO BLOQUEADA: Release de repo privado não é URL pública para a Meta."; exit 1; }
 
       - name: Hospedar MP4 em Release temporário
-        if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' }}
+        if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' && steps.janela_ig.outputs.liberada == 'true' }}
         id: media
         env:
           GH_TOKEN: ${{ github.token }}
@@ -318,7 +325,7 @@ jobs:
           fi
 
       - name: Publicar o Reel do dia
-        if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' }}
+        if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' && steps.janela_ig.outputs.liberada == 'true' }}
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -355,7 +362,7 @@ jobs:
       # O MP4 só precisa existir enquanto a Meta baixa. Guardar um Release por
       # dia para sempre enche o repositório de mídia que ninguém usa.
       - name: Apagar Releases de Reel com mais de 7 dias
-        if: ${{ always() && needs.trava.outputs.publicar == 'true' }}
+        if: ${{ always() && needs.trava.outputs.publicar == 'true' && steps.janela_ig.outputs.liberada == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

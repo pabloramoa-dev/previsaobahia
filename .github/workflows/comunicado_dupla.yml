@@ -81,8 +81,14 @@ jobs:
 
       # ---------------------------------------------------------- publicação
 
+      - name: Conferir intervalo após a conexão do Instagram
+        id: janela_ig
+        env:
+          IG_CONNECTED_AT: ${{ vars.IG_CONNECTED_AT }}
+        run: python3 -m scripts.janela_instagram
+
       - name: Verificar Meta e conta de destino
-        if: ${{ env.PUBLICAR == 'true' }}
+        if: ${{ env.PUBLICAR == 'true' && steps.janela_ig.outputs.liberada == 'true' }}
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -91,7 +97,7 @@ jobs:
         run: python -c "from src.previsao.publish.instagram import verify_destination; print('destino:',verify_destination().get('username'))"
 
       - name: Exigir repositório público para Release usado pela Meta
-        if: ${{ env.PUBLICAR == 'true' }}
+        if: ${{ env.PUBLICAR == 'true' && steps.janela_ig.outputs.liberada == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -99,7 +105,7 @@ jobs:
           test "$V" = "public" || { echo "PUBLICAÇÃO BLOQUEADA: Release de repo privado não é URL pública para a Meta."; exit 1; }
 
       - name: Hospedar MP4 em Release temporário
-        if: ${{ env.PUBLICAR == 'true' }}
+        if: ${{ env.PUBLICAR == 'true' && steps.janela_ig.outputs.liberada == 'true' }}
         id: media
         env:
           GH_TOKEN: ${{ github.token }}
@@ -110,7 +116,7 @@ jobs:
           echo "capa=https://github.com/${{ github.repository }}/releases/download/$TAG/CAPA.jpg" >> "$GITHUB_OUTPUT"
 
       - name: Publicar
-        if: ${{ env.PUBLICAR == 'true' }}
+        if: ${{ env.PUBLICAR == 'true' && steps.janela_ig.outputs.liberada == 'true' }}
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -125,7 +131,7 @@ jobs:
             --publish
 
       - name: Apagar o Release temporário
-        if: ${{ always() && env.PUBLICAR == 'true' }}
+        if: ${{ always() && env.PUBLICAR == 'true' && steps.janela_ig.outputs.liberada == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release delete "comunicado-${{ github.run_id }}" --cleanup-tag --yes || true

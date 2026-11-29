@@ -41,16 +41,24 @@ jobs:
       CAPA_URL: ${{ github.event.client_payload.capa_url || inputs.capa_url }}
       LEGENDA_B64: ${{ github.event.client_payload.legenda_b64 || inputs.legenda_b64 }}
       OCORRENCIA_ID: ${{ github.event.client_payload.id }}
-      HANDLE: previsaobahia
+      HANDLE: previsaoba
       # publica só se o radar mandou publicar (modo=publicacao) E este canal liberou (RADAR_PUBLICAR não é false)
       PUBLICAR: ${{ (github.event_name == 'repository_dispatch' && github.event.client_payload.publicar == 'sim' && vars.RADAR_PUBLICAR != 'false') || (github.event_name == 'workflow_dispatch' && inputs.publicar) }}
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - name: Publicador do radar (previsao-modelo, público)
         run: git clone -q --depth 1 https://github.com/pabloramoa-dev/previsao-modelo.git /tmp/modelo
+      - name: Conferir intervalo após a conexão do Instagram
+        id: janela_ig
+        env:
+          IG_CONNECTED_AT: ${{ vars.IG_CONNECTED_AT }}
+        run: python3 -m scripts.janela_instagram
+
       - name: Publicar
         env:
+          JANELA_LIBERADA: ${{ steps.janela_ig.outputs.liberada }}
           GH_TOKEN: ${{ github.token }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -58,6 +66,9 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$LEGENDA_B64" | base64 -d > /tmp/LEGENDA.txt
+          if [[ "$JANELA_LIBERADA" != "true" ]]; then
+            PUBLICAR=false
+          fi
           ref=""
           if [[ "$PUBLICAR" == "true" ]]; then
             # Trava por ocorrência e versão editorial; não bloqueia novos fatos.

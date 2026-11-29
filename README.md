@@ -1,4 +1,4 @@
-# Previsão Bahia — @previsaobahia
+# Previsão Bahia — @previsaoba
 
 Reels automáticos de previsão do tempo na Bahia: **Bira do Tempo** às
 06:00 com a previsão de hoje e **Bia da Orla** às 18:00 com a de
@@ -25,16 +25,20 @@ Dados: [MET Norway](https://api.met.no) (licença CC BY 4.0, crédito em toda le
 
 1. Settings → Actions → General → Workflow permissions: **Read and write**.
 2. Settings → Secrets and variables → Actions → **Variables**:
-   `AUTOMATION_ENABLED=false`, `EXPECTED_IG_USERNAME=previsaobahia`.
+   `AUTOMATION_ENABLED=false`, `EXPECTED_IG_USERNAME=previsaoba`.
 3. Rodar **CI**, **Coletar dados (sem publicação)** e **Validar estúdio HyperFrames**;
    assistir aos dois MP4 (nomes, preposições, cenário, sigla).
-4. Conta @previsaobahia profissional + app da Meta ("API do Instagram com login do
+4. Conta @previsaoba profissional + app da Meta ("API do Instagram com login do
    Instagram", escopos `instagram_business_basic`, `instagram_business_content_publish`,
    `instagram_business_manage_insights`).
 5. **Secrets**: `IG_USER_ID`, `IG_ACCESS_TOKEN`, `GH_PAT_SECRETS` (fine-grained, só este
    repo, Secrets: write).
-6. **Health — conexão com a Meta** → `verified` com @previsaobahia.
-7. **Reel manual** sem publicar → revisar → com publicar → conferir no perfil.
+6. **Health — conexão com a Meta** → `verified` com @previsaoba.
+7. Quando o Health confirmar a conexão, registre a data e hora dessa confirmação
+   na variável `IG_CONNECTED_AT`, em ISO 8601 com fuso (UTC com `Z` ou `-03:00`).
+   Sem essa variável válida, a publicação fica desativada. Os fluxos liberam
+   a publicação após 96 horas completas, nas próximas execuções normais.
+   Durante esse período, use **Reel manual** para revisar o vídeo como artifact.
 8. **Token — renovar IG** uma vez à mão; depois roda sozinho nos dias 1 e 15.
 9. `AUTOMATION_ENABLED=true`.
 10. cron-job.org, fuso `America/Bahia`, POST

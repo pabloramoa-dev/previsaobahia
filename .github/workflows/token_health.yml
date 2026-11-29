@@ -31,7 +31,7 @@ jobs:
           from src.previsao.publish.instagram import verify_destination
           missing = [name for name in ('IG_USER_ID','IG_ACCESS_TOKEN') if not os.environ.get(name)]
           from src.previsao import estado
-          esperado = (os.environ.get('EXPECTED_IG_USERNAME') or estado.handle()).lstrip('@')
+          esperado = estado.handle()
           report = {'publication': False, 'expected_username': esperado}
           if missing:
               report.update(status='blocked', reason='missing_credentials', missing=missing)

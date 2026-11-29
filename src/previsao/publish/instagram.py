@@ -10,8 +10,7 @@ def _cfg():
     # `or`, nao default do get: o workflow injeta a variavel mesmo quando ela
     # nao existe no repositorio, e ai o valor chega vazio em vez de ausente.
     version = os.environ.get("META_GRAPH_VERSION") or "v26.0"
-    # `or`: o workflow injeta a variavel vazia quando ela nao existe no repositorio.
-    expected = (os.environ.get("EXPECTED_IG_USERNAME") or estado.handle()).lstrip("@").casefold()
+    expected = estado.handle()
     if not user or not token:
         raise RuntimeError("IG_USER_ID/IG_ACCESS_TOKEN ausentes")
     return user, token, version, expected
