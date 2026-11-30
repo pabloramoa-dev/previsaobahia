@@ -18,7 +18,7 @@ def limpar(s):
 
 def horario(s):
     d=dt.datetime.fromisoformat(s).astimezone(TZ)
-    return f"dia {d.day} do {d.month}, às {d.hour} horas"+(f" e {d.minute} minutos" if d.minute else "")
+    return f"dia {d.day} do {d.month}"
 
 def roteiro(rel):
     agora=dt.datetime.now(TZ)
@@ -34,11 +34,15 @@ def roteiro(rel):
         cidades=list(dict.fromkeys(x["local"] for x in rel["eventos"] if x["fonte"]==e["fonte"] and x["tipo"]==e["tipo"] and x["inicio"]<e["fim"] and x["fim"]>e["inicio"]))
     nivel=NIVEIS.get(e.get("severidade"),"AVISO OFICIAL") if oficial else "PREVISÃO ICON + GFS"
     fonte=e["fonte"]; url=e["url"]
-    falas=[{"cena":"abertura","fala":f"{titulo.capitalize()} na Bahia. {fonte} indica atenção em {', '.join(cidades[:3])}."}]
-    for i in range(0,len(cidades),4):
-        grupo=cidades[i:i+4]
-        falas.append({"cena":"alerta","titulo":"MUNICÍPIOS EM ATENÇÃO","detalhe":" · ".join(grupo),
-                      "fala":"Locais sob atenção: "+", ".join(grupo)+"."})
+    area = ", ".join(cidades) if len(cidades)<=10 else f"{len(cidades)} municípios"
+    falas=[{"cena":"abertura","fala":f"{titulo.capitalize()} na Bahia. {fonte}, nível {nivel.lower()}."}]
+    if len(cidades)>10:
+        falas.append({"cena":"alerta","titulo":titulo,"detalhe":area,"fala":f"Áreas sob aviso: {area}."})
+    else:
+        for i in range(0,len(cidades),3):
+            grupo=cidades[i:i+3]
+            falas.append({"cena":"alerta","titulo":titulo,"detalhe":" · ".join(grupo),
+                          "fala":", ".join(grupo)+"."})
     falas.append({"cena":"alerta","titulo":"VALIDADE","detalhe":f"{horario(e['inicio'])} até {horario(e['fim'])}",
                   "fala":f"De {horario(e['inicio'])} até {horario(e['fim'])}."})
     if oficial:
@@ -55,7 +59,7 @@ def roteiro(rel):
     falas.extend([{"cena":"frase","fala":"Este é um aviso de risco, não confirmação de ocorrência. Não atravesse vias alagadas e acompanhe as orientações oficiais."},
                  {"cena":"frase","fala":"Em emergência, Defesa Civil um nove nove, Bombeiros um nove três."},
                  {"cena":"cta","chamada":"COMPARTILHE O ALERTA","sub":"@previsaoba","fala":"Envie este alerta para quem mora nessas localidades."}])
-    legenda=f"{titulo} — {nivel}\nValidade: {horario(e['inicio'])} até {horario(e['fim'])}\nMunicípios: {', '.join(cidades)}\nFonte: {fonte} — {url}\nDefesa Civil 199 | Bombeiros 193\n@previsaoba"
+    legenda=f"{titulo} — {nivel}\nValidade: {horario(e['inicio'])} até {horario(e['fim'])}\nMunicípios: {area}\nFonte: {fonte} — {url}\nDefesa Civil 199 | Bombeiros 193\n@previsaoba"
     if len(legenda)>2100:legenda=f"{titulo} — {nivel}\nMunicípios no vídeo e na fonte: {url}\nValidade: {horario(e['fim'])}\n@previsaoba"
     return dict(tipo="alerta",apresenta="bia",validade=e["fim"],titulo=titulo,etiquetas=[nivel,fonte],selo="ALERTA",
         ceu="tempestade",trilha=False,fonte=fonte,ticker=["DEFESA CIVIL 199","BOMBEIROS 193"],
