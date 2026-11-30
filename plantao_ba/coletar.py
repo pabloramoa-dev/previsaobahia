@@ -77,10 +77,7 @@ def avisos_inmet(agora):
                     for p in info.findall("c:parameter",NS)}
             municipios_ba=re.findall(
                 r"(?:^|,)\s*([^,]+?)\s+-\s+BA\s+\(\d{7}\)",params.get("Municipios",""))
-            presentes={normal(x) for x in municipios_rj}
-            locais_canal=[c[0] for c in REGIOES if normal(c[0]) in presentes]
-            if not locais_canal: continue
-            cidades=locais_canal + [x.strip() for x in municipios_rj if normal(x) not in {normal(c) for c in locais_canal}]
+            cidades=list(dict.fromkeys(x.strip() for x in municipios_ba))
             url=field("web")
             if not cidades or not url.startswith("https://avisos.inmet.gov.br/"):
                 continue
@@ -147,7 +144,7 @@ def avisos_defesa(agora, cadastro):
             if node.tag.split("}")[-1] in ("link","enclosure"):
                 url=urljoin(IDAP,node.get("href") or node.get("url") or node.text or "")
                 u=urlparse(url)
-                if u.scheme=="https" and u.hostname in ("idapfile.mdr.gov.br","idap.mdr.gov.br","idapfile.mid r.gov.br".replace(" ","")) and url!=IDAP:
+                if u.scheme=="https" and u.hostname in ("idapfile.mdr.gov.br","idap.mdr.gov.br","idapfile.midr.gov.br") and url!=IDAP:
                     links.append(url)
     erros=[]
     for url in list(dict.fromkeys(links))[:150]:
