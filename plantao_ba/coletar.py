@@ -5,6 +5,7 @@ import json
 import math
 import os
 import re
+import time
 import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -38,12 +39,35 @@ def normal(s):
     return "".join(ch for ch in unicodedata.normalize("NFD",str(s)) if not unicodedata.combining(ch)).upper().strip()
 
 def obter(url,params=None):
-    r=requests.get(url,params=params,timeout=(10,35),
-         headers={"User-Agent":"PlantaoBA/1.0 (monitor meteorologico publico)"})
-    r.raise_for_status()
-    if r.url.split("/")[2] != url.split("/")[2]:
-        raise ValueError("Redirecionamento não autorizado")
-    return r
+    for tentativa in range(3):
+        try:
+            r=requests.get(url,params=params,timeout=(10,35),
+                 headers={"User-Agent":"PlantaoBA/1.0 (monitor meteorologico publico)"})
+            if r.status_code in (429,500,502,503,504) and tentativa < 2:
+                espera = r.headers.get("Retry-After","")
+                if espera:
+                    try:
+                        segundos = float(espera)
+                    except ValueError:
+                        from email.utils import parsedate_to_datetime
+                        try:
+                            segundos=(parsedate_to_datetime(espera)-dt.datetime.now(dt.timezone.utc)).total_seconds()
+                        except (TypeError, ValueError):
+                            segundos=120
+                    if segundos>60:
+                        r.raise_for_status()
+                else:
+                    segundos=20*(tentativa+1)
+                time.sleep(max(1,segundos))
+                continue
+            r.raise_for_status()
+            if r.url.split("/")[2] != url.split("/")[2]:
+                raise ValueError("Redirecionamento não autorizado")
+            return r
+        except (requests.Timeout,requests.ConnectionError):
+            if tentativa == 2:
+                raise
+            time.sleep(10*(tentativa+1))
 
 def avisos_inmet(agora):
     j=obter(INMET).json()
@@ -210,7 +234,11 @@ def modelos(agora,cadastro):
                         b=max(pares,key=lambda x:x["valor"])
                         eventos.append(dict(e,local=x["name"],cidades=[x["name"]],fonte="ICON + GFS",
                             valor=min(e["valor"],b["valor"]),url="https://open-meteo.com/"))
-        except Exception as exc:erros.append({"lote":i,"erro":str(exc)})
+        except Exception as exc:
+            erros.append({"lote":i,"erro":str(exc)})
+            # Evita multiplicar 429 quando o provedor esgota a cota.
+            if isinstance(exc,requests.HTTPError) and exc.response is not None and exc.response.status_code==429:
+                break
     eventos.sort(key=lambda e:(-PRIORIDADE[e["tipo"]],-e["valor"],e["inicio"]))
     return eventos,consultadas,erros
 
