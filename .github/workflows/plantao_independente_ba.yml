@@ -33,7 +33,7 @@ jobs:
           python -m unittest plantao_ba.test_plantao
       - name: Consultar fontes oficiais e modelos em toda a Bahia
         id: consulta
-        run: python -m plantao_ba.coletar
+        run: python -m plantao_ba.coletar || (sleep 30 && python -m plantao_ba.coletar)
       - name: Registrar decisão e fontes
         if: always()
         run: |
