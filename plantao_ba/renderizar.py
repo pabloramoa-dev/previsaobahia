@@ -24,6 +24,16 @@ def roteiro(rel):
     agora=dt.datetime.now(TZ)
     if not dt.timedelta(0)<=agora-dt.datetime.fromisoformat(rel["emitido_em"])<=dt.timedelta(hours=2):
         raise ValueError("Consulta vencida")
+    oficiais=rel.get("avisos_oficiais") or []
+    if oficiais:
+        from padrao_alertas import montar as padrao,cartazes
+        beats,legenda,lista=padrao(oficiais,"Bahia","@previsaoba",agora,TZ)
+        OUT.mkdir(parents=True,exist_ok=True)
+        (OUT/"LISTA_COMPLETA.txt").write_text(lista,encoding="utf-8")
+        fim=min(a["fim"] for a in oficiais if dt.datetime.fromisoformat(a["fim"])>agora)
+        return dict(tipo="alerta",apresenta="bia",validade=fim,titulo=beats[0]["dados"]["titulo"].upper(),
+                    etiquetas=["AVISOS OFICIAIS"],selo="ALERTA",ceu="tempestade",trilha=False,fonte="Defesa Civil / INMET",
+                    ticker=["DEFESA CIVIL 199","BOMBEIROS 193"],falas=cartazes(beats),legenda=legenda)
     e=rel["eventos"][0]
     if dt.datetime.fromisoformat(e["fim"])<=agora:raise ValueError("Aviso vencido")
     oficial=e["fonte"]!="ICON + GFS"
