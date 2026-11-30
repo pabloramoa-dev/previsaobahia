@@ -1,0 +1,77 @@
+name: Plantão BA — monitor independente (sem publicação)
+on:
+  schedule:
+    - cron: '0 10,14,22 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'plantao_ba/**'
+      - '.github/workflows/plantao_independente_ba.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: plantao-ba-independente
+  cancel-in-progress: false
+jobs:
+  avaliar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      TZ: America/Bahia
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar bibliotecas de monitoramento
+        run: pip install 'requests>=2.31,<3' 'PyYAML>=6,<7'
+      - name: Validar sintaxe e regras independentes
+        run: |
+          python -m compileall -q plantao_ba/
+          python -m unittest plantao_ba.test_plantao
+      - name: Consultar fontes oficiais e modelos em toda a Bahia
+        id: consulta
+        run: python -m plantao_ba.coletar
+      - name: Registrar decisão e fontes
+        if: always()
+        run: |
+          if test -s output/plantao_ba/consulta.json; then
+            python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open("output/plantao_ba/consulta.json"))
+          print("### Plantão BA — simulação sem publicação")
+          print("Decisão:",d["decisao"])
+          print("Municípios consultados nos dois modelos:",d["municipios_modelos"])
+          print("Avisos oficiais:",len(d["avisos_oficiais"]))
+          for nome,v in d["fontes"].items():print("-",nome,v["status"])
+          print("Publicação real: desativada")
+          PY
+          fi
+      - name: Preparar roteiro em dupla
+        if: steps.consulta.outputs.publicar == 'true'
+        run: python -m plantao_ba.renderizar
+      - name: Instalar estúdio HyperFrames da Bahia
+        if: steps.consulta.outputs.publicar == 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg espeak-ng
+          pip install -r requirements/test.txt -r requirements/comunicado.txt
+      - name: Preparar HyperFrames
+        if: steps.consulta.outputs.publicar == 'true'
+        uses: ./.github/actions/setup-hyperframes
+      - name: Gerar alerta em vídeo com Bia e Bira
+        if: steps.consulta.outputs.publicar == 'true'
+        run: |
+          python hyperframes/comunicado_dupla.py output/plantao_ba/roteiro.yaml --out output/plantao_ba/ALERTA.mp4
+          python scripts/qa_video.py output/plantao_ba/ALERTA.mp4
+          test -s output/plantao_ba/CAPA.jpg
+      - name: Guardar evidências e mídia sem publicar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: plantao-ba-${{ github.run_id }}
+          path: output/plantao_ba/
+          if-no-files-found: warn
+          retention-days: 3
