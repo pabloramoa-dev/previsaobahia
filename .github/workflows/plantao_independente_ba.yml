@@ -2,6 +2,8 @@ name: Plantão BA — monitor independente (sem publicação)
 on:
   schedule:
     - cron: '0 10,14,22 * * *'
+    # Checagem antecipada para a edição das 10h BRT, fora do pico da hora.
+    - cron: '49 12 * * *'
   push:
     branches: [main]
     paths:
