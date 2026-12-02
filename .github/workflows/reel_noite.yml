@@ -387,6 +387,7 @@ jobs:
           from urllib.parse import urlparse
           import requests
           from src.previsao.publish.instagram import _cfg, base_url
+          from src.previsao.publish.meta_guard import chamar
           def checked(r):
               if not r.ok:
                   raise RuntimeError("HTTP " + str(r.status_code) + "; sem repetir envio")
@@ -400,9 +401,9 @@ jobs:
               auth = {"Authorization": "Bearer " + token}
               base = base_url(version)
               def get(path, fields):
-                  return checked(requests.get(base+"/"+path,headers=auth,params={"fields":fields},timeout=30,allow_redirects=False))
+                  return chamar("GET",base+"/"+path,operacao="story_consulta",seguro_repetir=False,headers=auth,params={"fields":fields},timeout=30,allow_redirects=False)
               def post(path, data):
-                  return checked(requests.post(base+"/"+path,headers=auth,data=data,timeout=60,allow_redirects=False))
+                  return chamar("POST",base+"/"+path,operacao="story_envio",seguro_repetir=False,headers=auth,data=data,timeout=60,allow_redirects=False)
               conta = get(user,"id,username")
               if str(conta.get("id")) != user or str(conta.get("username","")).casefold() != expected.casefold():
                   raise RuntimeError("Destino divergente")
