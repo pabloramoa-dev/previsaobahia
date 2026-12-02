@@ -1,7 +1,8 @@
 from __future__ import annotations
-import os, time, requests, hashlib
+import os, time, hashlib
 
 from .. import estado
+from .meta_guard import chamar
 
 
 def _cfg():
@@ -28,9 +29,8 @@ def base_url(version: str) -> str:
 
 def verify_destination() -> dict:
     user, token, version, expected = _cfg()
-    r = requests.get(f"{base_url(version)}/{user}", params={"fields":"id,username","access_token":token}, timeout=30)
-    r.raise_for_status()
-    data = r.json()
+    data = chamar("GET", f"{base_url(version)}/{user}", operacao="verificar_destino",
+                  seguro_repetir=True, params={"fields":"id,username","access_token":token})
     got = (data.get("username") or "").casefold()
     if got != expected:
         raise RuntimeError(f"DESTINO BLOQUEADO: username retornado={got!r}, esperado={expected!r}")
@@ -50,18 +50,17 @@ def create_reel(video_url: str, caption: str) -> str:
         corpo["thumb_offset"] = capa_ms
     if capa_url:
         corpo["cover_url"] = capa_url
-    r = requests.post(f"{base_url(version)}/{user}/media", data=corpo, timeout=30)
-    r.raise_for_status()
-    return r.json()["id"]
+    # Container ainda não vai ao ar: repetir só deixa um container órfão.
+    return chamar("POST", f"{base_url(version)}/{user}/media", operacao="criar_container",
+                  seguro_repetir=True, data=corpo)["id"]
 
 
 def wait_ready(container_id: str, timeout_s: int = 300) -> None:
     _, token, version, _ = _cfg()
     end = time.time() + timeout_s
     while time.time() < end:
-        r = requests.get(f"{base_url(version)}/{container_id}", params={"fields":"status_code","access_token":token}, timeout=30)
-        r.raise_for_status()
-        state = r.json().get("status_code")
+        state = chamar("GET", f"{base_url(version)}/{container_id}", operacao="status_container",
+                       seguro_repetir=True, params={"fields":"status_code","access_token":token}).get("status_code")
         if state == "FINISHED": return
         if state in {"ERROR","EXPIRED"}: raise RuntimeError(f"container {state}")
         time.sleep(10)
@@ -70,9 +69,23 @@ def wait_ready(container_id: str, timeout_s: int = 300) -> None:
 
 def publish(container_id: str) -> str:
     user, token, version, _ = _cfg()
-    r = requests.post(f"{base_url(version)}/{user}/media_publish", data={"creation_id":container_id,"access_token":token}, timeout=30)
-    r.raise_for_status()
-    return r.json()["id"]
+    # NUNCA repetido automaticamente: poderia publicar o mesmo Reel duas vezes.
+    return chamar("POST", f"{base_url(version)}/{user}/media_publish", operacao="media_publish",
+                  seguro_repetir=False, data={"creation_id":container_id,"access_token":token})["id"]
+
+
+def confirm_media(media_id: str) -> dict:
+    """Confere na Meta que o media_id existe e é um Reel desta conta."""
+    _, token, version, expected = _cfg()
+    dados = chamar("GET", f"{base_url(version)}/{media_id}", operacao="confirmar_media",
+                   seguro_repetir=True, params={
+                       "fields":"id,permalink,media_product_type,timestamp,username",
+                       "access_token":token})
+    if str(dados.get("id")) != str(media_id):
+        raise RuntimeError(f"media_id {media_id} não confirmado pela Meta")
+    if (dados.get("username") or "").casefold() not in ("", expected):
+        raise RuntimeError(f"media_id {media_id} pertence a outra conta: {dados.get('username')!r}")
+    return dados
 
 
 def caption_hash(caption: str) -> str:
@@ -81,11 +94,11 @@ def caption_hash(caption: str) -> str:
 def already_published_caption(caption: str, limit: int = 25) -> bool:
     """Consulta mídias recentes e bloqueia legenda equivalente em retry/reexecução."""
     user, token, version, _ = _cfg()
-    r = requests.get(f"{base_url(version)}/{user}/media", params={
-        "fields":"id,caption,timestamp", "limit":str(limit), "access_token":token}, timeout=30)
-    r.raise_for_status()
+    resp = chamar("GET", f"{base_url(version)}/{user}/media", operacao="listar_midias",
+                  seguro_repetir=True, params={
+                      "fields":"id,caption,timestamp", "limit":str(limit), "access_token":token})
     target = " ".join((caption or "").split()).casefold()
-    for item in r.json().get("data", []):
+    for item in resp.get("data", []):
         current = " ".join((item.get("caption") or "").split()).casefold()
         if current and current == target:
             return True

@@ -16,8 +16,9 @@ from pathlib import Path
 
 from . import state
 from .. import estado
-from .instagram import (already_published_caption, caption_hash, create_reel,
-                        publish, verify_destination, wait_ready)
+from .instagram import (already_published_caption, caption_hash, confirm_media,
+                        create_reel, publish, verify_destination, wait_ready)
+from .meta_guard import exigir_sem_trava
 
 
 def main() -> None:
@@ -42,6 +43,7 @@ def main() -> None:
         key = candidate['dedupe_key']
         print('item_escolhido=', key, candidate.get('format'), candidate.get('topic'))
 
+    exigir_sem_trava()  # trava persistente: nem consulta a Meta
     destination = verify_destination()
     print('destino_verificado=', destination.get('username'))
 
@@ -75,6 +77,20 @@ def main() -> None:
         raise
 
     print('media_id=', media_id)
+    # Só conta como publicado depois de a Meta confirmar a mídia. Se a
+    # confirmação falhar, o item fica 'unknown' (nunca volta a 'ready'), para
+    # não haver Reel duplicado; a conferência fica para o administrador.
+    try:
+        confirmada = confirm_media(media_id)
+    except BaseException as exc:
+        if args.queue:
+            state.mark_unknown(args.queue, key,
+                               f'media_id {media_id} sem confirmação: {type(exc).__name__}')
+        raise
+    print('media_confirmada=', confirmada.get('id'), confirmada.get('media_product_type'),
+          confirmada.get('permalink'))
+    _resumo(f"### Reel publicado e confirmado\n\n- media_id: `{media_id}`\n"
+            f"- link: {confirmada.get('permalink')}\n")
     if args.queue:
         retencao = None
         try:
@@ -89,6 +105,14 @@ def main() -> None:
         else:
             state.commit(args.queue, key, media_id)
         print('fila_atualizada=', key, '-> published')
+
+
+def _resumo(texto: str) -> None:
+    import os
+    caminho = os.environ.get('GITHUB_STEP_SUMMARY')
+    if caminho:
+        with open(caminho, 'a', encoding='utf-8') as fh:
+            fh.write(texto)
 
 
 if __name__ == '__main__':

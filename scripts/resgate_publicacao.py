@@ -102,6 +102,15 @@ def _ler_remoto(repo: str, caminho: str):
     return json.loads(bruto)
 
 
+def trava_meta_remota(repo: str) -> dict | None:
+    """Trava persistente gravada após erro de autenticação/permissão/restrição."""
+    try:
+        dados = _ler_remoto(repo, "data/trava_meta.json")
+    except ValueError:
+        return {"ativa": True, "classe": "ilegivel"}
+    return dados if isinstance(dados, dict) and dados.get("ativa") else None
+
+
 def fila_remota(repo: str) -> list[dict]:
     """Fila da ponta da main (a execução do Reel persiste nela)."""
     return _ler_remoto(repo, FILA.as_posix()) or []
@@ -238,6 +247,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--evento", default=os.environ.get("GITHUB_EVENT_NAME", ""))
     ap.add_argument("--cron", default=os.environ.get("SCHEDULE_CRON", ""))
     a = ap.parse_args(argv)
+
+    # Antes de tudo: com a trava da Meta ativa o resgate não dispara nada —
+    # repetir depois de erro de credencial é o que leva a conta ao bloqueio.
+    trava = trava_meta_remota(a.repo)
+    if trava:
+        resumo("### Resgate suspenso: trava da Meta ativa\n\n"
+               f"- desde: `{trava.get('desde')}`\n- HTTP {trava.get('http_status')} "
+               f"code={trava.get('code')} subcode={trava.get('error_subcode')}\n"
+               "Nenhum workflow foi disparado. Corrija a conexão e rode o Health.")
+        return 0
 
     agora = datetime.now(tz=FUSO)
     dia = agora.date().isoformat()

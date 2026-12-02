@@ -69,6 +69,11 @@ jobs:
           if [[ "$JANELA_LIBERADA" != "true" ]]; then
             PUBLICAR=false
           fi
+          # Trava persistente da Meta: nenhuma publicação enquanto existir.
+          if [[ -f data/trava_meta.json ]] && grep -q '"ativa": true' data/trava_meta.json; then
+            echo "Trava da Meta ativa: edição do radar NÃO publicada." | tee -a "$GITHUB_STEP_SUMMARY"
+            PUBLICAR=false
+          fi
           ref=""
           if [[ "$PUBLICAR" == "true" ]]; then
             # Trava por ocorrência e versão editorial; não bloqueia novos fatos.

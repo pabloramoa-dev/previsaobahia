@@ -17,7 +17,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Trava da Meta
+        id: trava
+        run: |
+          if [ -f data/trava_meta.json ] && grep -q '"ativa": true' data/trava_meta.json; then
+            echo "Trava da Meta ativa: métricas não consultadas." >> "$GITHUB_STEP_SUMMARY"
+            echo "ativa=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Coletar somente métricas de mídias confirmadas
+        if: steps.trava.outputs.ativa != 'true'
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}

@@ -182,6 +182,8 @@ def cli_env(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "create_reel", lambda url, caption: "container-1")
     monkeypatch.setattr(cli, "wait_ready", lambda container: None)
     monkeypatch.setattr(cli, "publish", lambda container: "17900000000000000")
+    monkeypatch.setattr(cli, "confirm_media", lambda media_id: {"id": media_id, "permalink": "https://www.instagram.com/reel/x/"})
+    monkeypatch.setattr(cli, "exigir_sem_trava", lambda: None)
 
     def run(*extra):
         monkeypatch.setattr("sys.argv", [
@@ -262,3 +264,15 @@ def test_cli_sem_item_pronto_nao_publica(cli_env, tmp_path):
     state.save(fila, [_item("k1", status="blocked")])
     with pytest.raises(SystemExit, match="nada a publicar"):
         run("--publish")
+
+
+def test_cli_sem_confirmacao_do_media_id_nao_marca_published(cli_env, monkeypatch):
+    from src.previsao.publish import cli
+
+    def falha(media_id):
+        raise RuntimeError("não confirmado")
+    monkeypatch.setattr(cli, "confirm_media", falha)
+    _, run, fila = cli_env
+    with pytest.raises(RuntimeError):
+        run("--dedupe-key", "k1", "--publish")
+    assert state.find(state.load(fila), "k1")["status"] == "unknown"

@@ -3,12 +3,10 @@ on:
   schedule:
     - cron: '37 12 * * 1'   # toda segunda; não publica nada
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/token_health.yml'
+# Sem gatilho de push: cada verificação é uma chamada à Meta e só roda quando
+# o titular pede (ou na checagem semanal).
 permissions:
-  contents: read
+  contents: write   # remove a trava da Meta quando a verificação passa
 jobs:
   meta-health:
     runs-on: ubuntu-latest
@@ -24,6 +22,9 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
           EXPECTED_IG_USERNAME: ${{ vars.EXPECTED_IG_USERNAME }}
+          # Uma única verificação de identidade, mesmo com a trava ativa.
+          META_IGNORAR_TRAVA: "1"
+          META_TRAVA_PATH: /tmp/trava_health.json   # falha aqui não regrava a trava do repo
         run: |
           python - <<'PY'
           import json, os
@@ -42,23 +43,36 @@ jobs:
               except Exception as exc:
                   report.update(status='blocked', reason='destination_or_token_not_verified')
                   # Só código/tipo/mensagem da Meta (nunca contêm o token) para diagnóstico.
-                  resp = getattr(exc, 'response', None)
-                  try:
-                      err = (resp.json() or {}).get('error', {}) if resp is not None else {}
-                  except Exception:
-                      err = {}
-                  report['detail'] = {k: err.get(k) for k in ('code', 'error_subcode', 'type', 'message') if err.get(k) is not None}
-                  if resp is not None:
-                      report['detail']['http_status'] = resp.status_code
-                  elif str(exc).startswith('DESTINO BLOQUEADO'):
-                      report['detail']['message'] = str(exc)
+                  if hasattr(exc, 'como_dict'):
+                      d = exc.como_dict()
+                      report['detail'] = {k: d[k] for k in ('http_status', 'code', 'error_subcode', 'type', 'message', 'fbtrace_id') if d.get(k) is not None}
+                  else:
+                      report['detail'] = {'message': str(exc)[:300]}
           Path('output').mkdir(exist_ok=True)
           Path('output/meta-health.json').write_text(json.dumps(report,indent=2))
           print(json.dumps(report))
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
               summary.write('## Conexão com a Meta\n\n'+json.dumps(report,indent=2)+'\n')
           PY
+      - name: Liberar a trava da Meta só se a conta verificada for a esperada
+        run: |
+          set -euo pipefail
+          STATUS=$(python3 -c "import json;print(json.load(open('output/meta-health.json')).get('status'))")
+          if [ "$STATUS" != "verified" ]; then
+            echo "Verificação não passou: trava mantida." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          if [ -f data/trava_meta.json ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git rm -q data/trava_meta.json
+            git commit -m "Health: conta verificada, trava da Meta removida"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+            echo "Trava da Meta removida." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: meta-health-${{ github.run_id }}
           path: output/meta-health.json

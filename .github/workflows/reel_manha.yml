@@ -56,6 +56,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # aviso administrativo quando a Meta bloqueia a publicação
 
 # Marcos do turno, na hora LOCAL do canal.
 env:
@@ -129,6 +130,29 @@ jobs:
           ah, am = (int(x) for x in os.environ['ALVO'].split(':'))
           inicio = agora.replace(hour=ah, minute=am, second=0, microsecond=0) - datetime.timedelta(minutes=45)
           cedo_demais = not manual and agora < inicio
+
+          # Trava persistente da Meta (data/trava_meta.json): depois de erro de
+          # autenticação/permissão/restrição nada automático fala com a Meta.
+          # O disparo manual ainda pode gerar o vídeo (só artifact).
+          trava = pathlib.Path('data/trava_meta.json')
+          travado = False
+          if trava.exists():
+              try:
+                  travado = bool(json.loads(trava.read_text(encoding='utf-8')).get('ativa'))
+              except ValueError:
+                  travado = True
+          if travado:
+              print('TRAVA DA META ATIVA: publicação suspensa até o Health revalidar.')
+              if manual:
+                  publicar = False
+              else:
+                  pathlib.Path(os.environ['GITHUB_STEP_SUMMARY']).write_text(
+                      '### Publicação suspensa: trava da Meta ativa\n\n'
+                      'Nenhuma chamada à Meta foi feita. Rode o workflow Health após corrigir a conexão.\n',
+                      encoding='utf-8')
+                  with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as saida:
+                      saida.write('pular=sim\npublicar=false\n')
+                  raise SystemExit(0)
 
           pular = 'sim' if ((ja and not ignorar) or atrasado or cedo_demais) else 'nao'
           print(f'hoje={hoje} agora={agora:%H:%M} pular={pular} '
@@ -276,7 +300,8 @@ jobs:
         with:
           name: reel-${{ github.run_id }}
           path: output/
-          retention-days: 14
+          # Vídeo preservado mesmo se a publicação falhar.
+          retention-days: 30
 
       # ---------------------------------------------------------- publicação
 
@@ -295,6 +320,7 @@ jobs:
       - name: Verificar Meta e conta de destino
         if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' && steps.janela_ig.outputs.liberada == 'true' }}
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
@@ -327,6 +353,7 @@ jobs:
       - name: Publicar o Reel do dia
         if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' && steps.janela_ig.outputs.liberada == 'true' }}
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
@@ -351,6 +378,8 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/editorial_queue.json
+          # Trava da Meta gravada nesta execução também precisa sobreviver.
+          [ -f data/trava_meta.json ] && git add data/trava_meta.json
           if git diff --cached --quiet; then
             echo "fila sem mudanca"
             exit 0
