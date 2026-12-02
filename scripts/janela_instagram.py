@@ -1,4 +1,4 @@
-"""Libera publicação quatro dias após a conexão verificada com a Meta."""
+"""Libera após conexão verificada; pausa encerrada pelo titular em 02/12/2026."""
 
 import os
 from datetime import datetime, timedelta, timezone
@@ -12,7 +12,7 @@ def publicacao_liberada(conectado_em: str, agora: datetime) -> bool:
         return False
     if conectado.tzinfo is None or conectado > agora:
         return False
-    return agora - conectado >= timedelta(days=4)
+    return agora - conectado >= timedelta(days=0)
 
 
 if __name__ == "__main__":
@@ -22,4 +22,4 @@ if __name__ == "__main__":
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
         output.write(f"liberada={'true' if liberada else 'false'}\n")
     if not liberada:
-        print("Publicação desativada até completar 96 horas após a conexão verificada.")
+        print("Publicação desativada: informe uma conexão verificada válida.")
