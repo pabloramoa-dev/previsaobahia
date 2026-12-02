@@ -27,6 +27,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: radar-publicacao-${{ github.event.client_payload.id || github.run_id }}
@@ -56,8 +57,30 @@ jobs:
           IG_CONNECTED_AT: ${{ vars.IG_CONNECTED_AT }}
         run: python3 -m scripts.janela_instagram
 
-      - name: Publicar
+      # Alertas do @previsaoba ficam desligados até a data decidida pelo titular
+      # (02/12/2026: religar em 04/12 ao meio-dia, junto com os Stories).
+      - name: Conferir a data de liberação dos alertas
+        id: liberacao
         env:
+          RADAR_LIBERAR_EM: ${{ vars.RADAR_LIBERAR_EM || '2026-12-04T12:00:00-03:00' }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from datetime import datetime, timezone
+          liberar = datetime.fromisoformat(os.environ['RADAR_LIBERAR_EM'])
+          ok = datetime.now(timezone.utc) >= liberar
+          print(f'liberar_em={liberar.isoformat()} liberado={ok}')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+              fh.write(f"liberado={'true' if ok else 'false'}\n")
+          if not ok:
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as fh:
+                  fh.write(f'Alertas do radar liberados só a partir de {liberar:%d/%m/%Y %H:%M}: nada publicado.\n')
+          PY
+
+      - name: Publicar
+        id: publicar
+        env:
+          LIBERADO: ${{ steps.liberacao.outputs.liberado }}
           JANELA_LIBERADA: ${{ steps.janela_ig.outputs.liberada }}
           GH_TOKEN: ${{ github.token }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -66,7 +89,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$LEGENDA_B64" | base64 -d > /tmp/LEGENDA.txt
-          if [[ "$JANELA_LIBERADA" != "true" ]]; then
+          if [[ "$JANELA_LIBERADA" != "true" || "$LIBERADO" != "true" ]]; then
             PUBLICAR=false
           fi
           # Trava persistente da Meta: nenhuma publicação enquanto existir.
@@ -96,3 +119,39 @@ jobs:
             # Só registra após o publicador confirmar a mídia na Meta.
             gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/$ref" -f "sha=$GITHUB_SHA" --silent
           fi
+          # O Story só acompanha um Reel de alerta realmente publicado agora.
+          if [[ -n "$ref" ]]; then
+            echo "story_ref=${ref/radar-publicado-/radar-story-}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publicar o alerta também nos Stories
+        if: steps.publicar.outputs.story_ref != '' && vars.RADAR_STORIES != 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
+          STORY_REF: ${{ steps.publicar.outputs.story_ref }}
+        run: |
+          set -euo pipefail
+          # Um Story por alerta: a marca no repositório impede repetir.
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/$STORY_REF" --silent 2>/dev/null; then
+            echo "Story deste alerta já publicado." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          pip install -q requests pyyaml
+          python -m scripts.publicar_story_radar --video-url "$VIDEO_URL"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/$STORY_REF" -f "sha=$GITHUB_SHA" --silent
+
+      - name: Guardar a trava da Meta, se o Story a ativou
+        if: always()
+        run: |
+          [ -f data/trava_meta.json ] || exit 0
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/trava_meta.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Trava da Meta ativada pelo Story do radar"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

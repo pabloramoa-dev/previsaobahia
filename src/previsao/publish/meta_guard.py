@@ -37,7 +37,12 @@ MAX_RETRY_AFTER_CURTO = 120         # acima disso não espera no runner: trava
 # Códigos da Graph API que significam limite de uso (e não credencial ruim).
 CODIGOS_LIMITE = {4, 17, 32, 613, 80001, 80002, 80006, 80008}
 # Códigos de token, permissão ou restrição da conta: nunca repetir.
-CODIGOS_BLOQUEANTES = {1, 100, 102, 190, 10, 368, 2207050, 9004, 9007}
+CODIGOS_BLOQUEANTES = {1, 102, 190, 10, 368}
+# Subcódigos de conta restrita/bloqueada pela Meta: travam o canal.
+SUBCODIGOS_BLOQUEANTES = {2207050, 2207051}
+# Problema só com a mídia (vídeo fora do formato, download falhou, mídia ainda
+# não pronta): não repete e não trava o canal, que segue publicando o resto.
+CODIGOS_MIDIA = {9004, 9007, 36000, 36001, 36003, 36004}
 
 
 class MetaErro(RuntimeError):
@@ -163,8 +168,13 @@ def _erro_json(resp: requests.Response) -> dict[str, Any]:
 
 def classificar(status: int, erro: dict[str, Any]) -> str:
     code = erro.get("code")
-    if status == 429 or code in CODIGOS_LIMITE:
+    sub = erro.get("error_subcode")
+    if status == 429 or code in CODIGOS_LIMITE or sub == 2207042:
         return "limite"
+    if status in (401, 403) or code in CODIGOS_BLOQUEANTES or sub in SUBCODIGOS_BLOQUEANTES:
+        return "bloqueante"
+    if code in CODIGOS_MIDIA or (isinstance(sub, int) and 2207000 <= sub < 2208000):
+        return "midia"
     if status >= 500 and code not in CODIGOS_BLOQUEANTES:
         return "transitorio"
     # Todo o resto (400 de token/conta, 401, 403, 404, códigos 190/10/2xx/368…)

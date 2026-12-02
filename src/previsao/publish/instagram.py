@@ -55,6 +55,14 @@ def create_reel(video_url: str, caption: str) -> str:
                   seguro_repetir=True, data=corpo)["id"]
 
 
+def create_story(video_url: str) -> str:
+    """Container de Story em vídeo (sem legenda: Stories não têm legenda)."""
+    user, token, version, _ = _cfg()
+    return chamar("POST", f"{base_url(version)}/{user}/media", operacao="criar_container_story",
+                  seguro_repetir=True, data={"media_type":"STORIES", "video_url":video_url,
+                                             "access_token":token})["id"]
+
+
 def wait_ready(container_id: str, timeout_s: int = 300) -> None:
     _, token, version, _ = _cfg()
     end = time.time() + timeout_s

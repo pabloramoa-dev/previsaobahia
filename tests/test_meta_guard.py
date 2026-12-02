@@ -111,3 +111,17 @@ def test_429_longo_vira_trava_temporaria(monkeypatch):
     assert len(chamadas) == 1 and exc.value.classe == "limite"
     assert json.loads(mg.TRAVA.read_text())["nao_antes_de"]
     assert mg.ler_trava() is not None
+
+
+def test_erro_so_da_midia_nao_trava_o_canal(monkeypatch):
+    chamadas = _sequencia(monkeypatch, [Resp(400, {"error": {"code": 100, "error_subcode": 2207026}})])
+    with pytest.raises(mg.MetaErro) as exc:
+        mg.chamar("POST", "u", operacao="criar_container_story", seguro_repetir=True, dormir=lambda s: None)
+    assert len(chamadas) == 1 and exc.value.classe == "midia" and not mg.TRAVA.exists()
+
+
+def test_conta_restrita_trava(monkeypatch):
+    _sequencia(monkeypatch, [Resp(400, {"error": {"code": 100, "error_subcode": 2207050}})])
+    with pytest.raises(mg.MetaErro) as exc:
+        mg.chamar("GET", "u", operacao="x", seguro_repetir=True, dormir=lambda s: None)
+    assert exc.value.classe == "bloqueante" and mg.TRAVA.exists()
