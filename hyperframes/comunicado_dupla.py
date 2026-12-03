@@ -363,14 +363,16 @@ CSS_CARTAZ = '''
 def html_comunicado(p, falante, boca_outro, extras):
     m = p['meta']
     outro = m['outro']
+    diario = bool(p.get('boletim_dupla'))
     fab_original = dict(C.FAB)
     lugar_original = C._lugar
     try:
-        C.FAB['abertura'] = cena_abertura_comunicado
-        C.FAB['cartaz'] = cena_cartaz
-        C.FAB['numero'] = cena_numero_comunicado
-        C.FAB['alerta'] = cena_alerta_comunicado
-        C._lugar = lambda b: b['dados'].get('local') or lugar_original(b)
+        if not diario:
+            C.FAB['abertura'] = cena_abertura_comunicado
+            C.FAB['cartaz'] = cena_cartaz
+            C.FAB['numero'] = cena_numero_comunicado
+            C.FAB['alerta'] = cena_alerta_comunicado
+            C._lugar = lambda b: b['dados'].get('local') or lugar_original(b)
         h = C.compor(p)
     finally:
         C.FAB.clear()
@@ -404,14 +406,17 @@ def html_comunicado(p, falante, boca_outro, extras):
         '#lt .lt-nome, #lt2 .lt-nome { font-size: 52px; }\n'
         '#lt .lt-cargo, #lt2 .lt-cargo { font-size: 26px; margin-top: 10px; }\n'
         f'#lt2 .lt-nome {{ box-shadow: -10px 10px 0 {cor_outro}; }}\n'
-        f'.cta-geo {{ position: absolute; inset: 0; background-image: url("{extras["geo"]}"); background-size: 420px; opacity: 0.30; mix-blend-mode: multiply; }}\n'
+        f'.cta-geo {{ position: absolute; inset: 0; background-image: url("{extras.get("geo", "")}"); background-size: 420px; opacity: 0.30; mix-blend-mode: multiply; }}\n'
         '.cta-peeps { position: absolute; top: 650px; left: 0; right: 0; height: 200px; display: flex; justify-content: center; }\n'
         '.cta-peeps img { display: block; width: 170px; height: 170px; margin: 0 -14px; }\n'
         f'.lg-bia .lg-bg {{ background-color: {cor_bia} !important; }}\n' + CSS_CARTAZ)
     h = h.replace('</style>', css + '</style>', 1)
-    imgs = ''.join(f'<img class="peep" src="{u}" alt=""/>' for u in extras['peeps'])
-    h = h.replace('<div class="cta-fundo"></div>',
-                  f'<div class="cta-fundo"></div><div class="cta-geo"></div><div class="cta-peeps">{imgs}</div>')
+    if not diario:
+        imgs = ''.join(f'<img class="peep" src="{u}" alt=""/>' for u in extras['peeps'])
+        h = h.replace('<div class="cta-fundo"></div>',
+                      f'<div class="cta-fundo"></div><div class="cta-geo"></div><div class="cta-peeps">{imgs}</div>')
+    else:
+        h = h.replace('</style>', '.qd-cidade { white-space: normal; font-size: 40px; line-height: 1; max-width: 66%; } .qd-titulo { font-size: 55px; text-align: center; } #bp-wrap { left: 530px; } </style>', 1)
     dupla = {'principal': m['apresenta'], 'falante': falante,
              'boca2': [[t, C.MOUTH.get(v, 0.3)] for t, v in boca_outro]}
     trocas = [
