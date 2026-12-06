@@ -1,9 +1,7 @@
-name: Plantão BA — monitor independente (sem publicação)
+name: Alerta diário — 10h BRT (monitor sem publicação)
 on:
   schedule:
-    - cron: '0 10,14,22 * * *'
-    # Checagem antecipada para a edição das 10h BRT, fora do pico da hora.
-    - cron: '49 12 * * *'
+    - cron: '0 13 * * *' # 10h de Brasília (UTC-3)
   push:
     branches: [main]
     paths:
