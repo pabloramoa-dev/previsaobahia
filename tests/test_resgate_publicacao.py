@@ -8,6 +8,14 @@ from scripts import resgate_publicacao as R
 BRT = ZoneInfo("America/Sao_Paulo")
 
 
+@pytest.fixture(autouse=True)
+def _sem_trava_meta_remota(monkeypatch):
+    """Os testes não falam com a API: a trava da Meta remota é simulada como livre.
+    (Sem isto, `trava_meta_remota` chamava `gh api` de verdade e o fail-closed
+    derrubava os testes — e com eles o Reel da manhã de 07/12.)"""
+    monkeypatch.setattr(R, "trava_meta_remota", lambda repo: None)
+
+
 def em(h, m=0, dia=27):
     return datetime(2026, 11, dia, h, m, tzinfo=BRT)
 
