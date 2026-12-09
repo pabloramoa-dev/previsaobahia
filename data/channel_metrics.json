@@ -314,13 +314,148 @@
         "formato": "chove_onde",
         "turno": "manha"
       }
+    },
+    {
+      "media_id": "18022597466975411",
+      "window": "24h",
+      "age_hours": 28.33,
+      "collected_at": "2026-12-09T01:20:40.298463+00:00",
+      "metrics": {
+        "reach": 71,
+        "shares": 0,
+        "saved": 0,
+        "likes": 1,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 82,
+        "follows": null,
+        "ig_reels_avg_watch_time": 7477,
+        "ig_reels_video_view_total_time": 553327,
+        "reels_skip_rate": 54.8,
+        "likes_per_1000_reached": 14.08,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Jeremoabo: máxima de 36 graus amanhã.",
+        "tema": "calor",
+        "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe.",
+        "duracao_s": 25.93,
+        "capa_s": 0.55,
+        "formato": "amanha_no_estado",
+        "turno": "noite"
+      }
+    },
+    {
+      "media_id": "18195144034416921",
+      "window": "72h",
+      "age_hours": 76.33,
+      "collected_at": "2026-12-09T01:20:40.298463+00:00",
+      "metrics": {
+        "reach": 153,
+        "shares": 0,
+        "saved": 0,
+        "likes": 3,
+        "comments": 29,
+        "shares_per_1000_reached": 0.0,
+        "views": 187,
+        "follows": null,
+        "ig_reels_avg_watch_time": 6715,
+        "ig_reels_video_view_total_time": 1135000,
+        "reels_skip_rate": 60.8,
+        "likes_per_1000_reached": 19.61,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Santa Cruz Cabrália: previsão de 13,5 milímetros de chuva amanhã.",
+        "tema": "chuva",
+        "cta": "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada.",
+        "duracao_s": 28.4,
+        "capa_s": 0.55,
+        "formato": "amanha_no_estado",
+        "turno": "noite"
+      }
+    },
+    {
+      "media_id": "18116846741616859",
+      "window": "72h",
+      "age_hours": 88.33,
+      "collected_at": "2026-12-09T01:20:40.298463+00:00",
+      "metrics": {
+        "reach": 93,
+        "shares": 0,
+        "saved": 0,
+        "likes": 1,
+        "comments": 16,
+        "shares_per_1000_reached": 0.0,
+        "views": 121,
+        "follows": null,
+        "ig_reels_avg_watch_time": 7257,
+        "ig_reels_video_view_total_time": 718516,
+        "reels_skip_rate": 55.1,
+        "likes_per_1000_reached": 10.75,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Em Ibirapuã, máxima de 26 graus.",
+        "tema": "calor",
+        "cta": "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada.",
+        "duracao_s": 17.82,
+        "capa_s": 0.55,
+        "formato": "chove_onde",
+        "turno": "manha"
+      }
     }
   ],
   "status": "ok",
   "errors": [],
-  "updated_at": "2026-12-08T04:28:21.791238+00:00",
+  "updated_at": "2026-12-09T01:20:40.298463+00:00",
   "account": "previsaoba",
   "comparacao_semanal_ganchos": [
+    {
+      "tema": "calor",
+      "formato": "amanha_no_estado",
+      "turno": "noite",
+      "janela": "24h",
+      "amostra": 1,
+      "interpretacao": "amostra pequena",
+      "indicadores": {
+        "shares_per_1000_reached": {
+          "mediana": 0.0,
+          "n": 1
+        },
+        "likes_per_1000_reached": {
+          "mediana": 14.08,
+          "n": 1
+        },
+        "saved_per_1000_reached": {
+          "mediana": 0.0,
+          "n": 1
+        },
+        "ig_reels_avg_watch_time": {
+          "mediana": 7477,
+          "n": 1
+        },
+        "reels_skip_rate": {
+          "mediana": 54.8,
+          "n": 1
+        }
+      }
+    },
     {
       "tema": "calor",
       "formato": "amanha_no_estado",
@@ -386,28 +521,28 @@
       "formato": "chove_onde",
       "turno": "manha",
       "janela": "72h",
-      "amostra": 3,
+      "amostra": 4,
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
           "mediana": 0.0,
-          "n": 3
+          "n": 4
         },
         "likes_per_1000_reached": {
-          "mediana": 8.13,
-          "n": 3
+          "mediana": 8.96,
+          "n": 4
         },
         "saved_per_1000_reached": {
           "mediana": 0.0,
-          "n": 3
+          "n": 4
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 6430,
-          "n": 3
+          "mediana": 6497.5,
+          "n": 4
         },
         "reels_skip_rate": {
-          "mediana": 43.7,
-          "n": 3
+          "mediana": 45.4,
+          "n": 4
         }
       }
     },
@@ -446,28 +581,28 @@
       "formato": "amanha_no_estado",
       "turno": "noite",
       "janela": "72h",
-      "amostra": 1,
+      "amostra": 2,
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
           "mediana": 0.0,
-          "n": 1
+          "n": 2
         },
         "likes_per_1000_reached": {
-          "mediana": 0.0,
-          "n": 1
+          "mediana": 9.8,
+          "n": 2
         },
         "saved_per_1000_reached": {
           "mediana": 0.0,
-          "n": 1
+          "n": 2
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 6002,
-          "n": 1
+          "mediana": 6358.5,
+          "n": 2
         },
         "reels_skip_rate": {
-          "mediana": 57.6,
-          "n": 1
+          "mediana": 59.2,
+          "n": 2
         }
       }
     }
