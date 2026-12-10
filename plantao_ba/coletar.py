@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 import requests
 import yaml
 from urllib.parse import urljoin, urlparse
+from politica_alertas import filtrar_oficiais as _pol_oficiais, filtrar_modelos as _pol_modelos
 
 TZ = ZoneInfo("America/Bahia")
 def locais():
@@ -255,7 +256,8 @@ def verificar():
     fontes["ICON + GFS"]={"status":"ok" if n==417 else "parcial" if n else "falha","cidades":n,"erros":erros}
     niveis={"Extreme":3,"Severe":2,"Moderate":1,"Minor":0,"Unknown":0}
     oficiais.sort(key=lambda a:(-niveis.get(a["severidade"],0),-PRIORIDADE[a["tipo"]]))
-    eventos=oficiais+previstos
+    oficiais,_motivo_politica=_pol_oficiais(oficiais,agora)
+    eventos=oficiais+_pol_modelos(previstos,agora)
     rel={"emitido_em":agora.isoformat(),"data":agora.date().isoformat(),"canal":"@previsaoba",
          "eventos":eventos,"publicar":bool(eventos),"publicacao_real":False,"avisos_oficiais":oficiais,
          "fontes":fontes,"municipios_cadastrados":len(cadastro),"municipios_modelos":n,
