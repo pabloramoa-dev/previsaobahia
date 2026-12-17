@@ -270,4 +270,9 @@ def verificar():
     return rel
 
 if __name__=="__main__":
-    verificar()
+    resultado = verificar()
+    # A consulta inconclusiva não é uma previsão sem risco. Sinalizar
+    # a falha para a segunda tentativa já definida no workflow.
+    if resultado["decisao"].startswith("inconclusivo"):
+        print("::error::Consulta parcial ou indisponível; repetir antes de concluir sem alerta.")
+        raise SystemExit(2)
