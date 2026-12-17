@@ -2,12 +2,15 @@ name: Alerta diário — 10h BRT (monitor sem publicação)
 on:
   schedule:
     - cron: '0 13 * * *' # 10h de Brasília (UTC-3)
+    - cron: '30 13 * * *' # reserva em caso de atraso ou fonte indisponível
   push:
     branches: [main]
     paths:
       - 'plantao_ba/**'
       - '.github/workflows/plantao_independente_ba.yml'
   workflow_dispatch:
+  repository_dispatch:
+    types: [alertas, alerta_ba, alerta]
 permissions:
   contents: read
 concurrency:
