@@ -20,11 +20,13 @@ from src.previsao.publish.instagram import (confirm_media, create_story, publish
 from src.previsao.publish.meta_guard import MetaErro, exigir_sem_trava
 
 ORIGEM = "/pabloramoa-dev/previsao-modelo/releases/download/"
+# Alerta do plantão das 10h: Release público do próprio repositório da Bahia.
+ORIGENS = (ORIGEM, "/pabloramoa-dev/previsaobahia/releases/download/")
 
 
 def url_permitida(url: str) -> bool:
     u = urlparse(url)
-    return (u.scheme == "https" and u.netloc == "github.com" and u.path.startswith(ORIGEM)
+    return (u.scheme == "https" and u.netloc == "github.com" and u.path.startswith(ORIGENS)
             and not u.query and not u.fragment)
 
 
@@ -41,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--video-url", required=True)
     a = ap.parse_args(argv)
     if not url_permitida(a.video_url):
-        resumo("Story NÃO publicado: vídeo fora do Release público do previsao-modelo.")
+        resumo("Story NÃO publicado: vídeo fora dos Releases públicos permitidos.")
         return 1
     exigir_sem_trava()
     print("destino:", verify_destination().get("username"))

@@ -1,4 +1,4 @@
-name: Alerta diário — 10h BRT (monitor sem publicação)
+name: Alerta diário — 10h BRT
 on:
   schedule:
     - cron: '0 13 * * *' # 10h de Brasília (UTC-3)
@@ -9,10 +9,15 @@ on:
       - 'plantao_ba/**'
       - '.github/workflows/plantao_independente_ba.yml'
   workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Publicar no Instagram se houver alerta elegível? Desmarcado = só artifact"
+        type: boolean
+        default: false
   repository_dispatch:
     types: [alertas, alerta_ba, alerta]
 permissions:
-  contents: read
+  contents: write   # Release do MP4 e registro do alerta publicado
 concurrency:
   group: plantao-ba-independente
   cancel-in-progress: false
@@ -49,7 +54,7 @@ jobs:
           print("Municípios consultados nos dois modelos:",d["municipios_modelos"])
           print("Avisos oficiais:",len(d["avisos_oficiais"]))
           for nome,v in d["fontes"].items():print("-",nome,v["status"])
-          print("Publicação real: desativada")
+          print("Publicação real: ativada (gatilho das 10h)")
           PY
           fi
       - name: Preparar roteiro em dupla
@@ -70,7 +75,83 @@ jobs:
           python hyperframes/comunicado_dupla.py output/plantao_ba/roteiro.yaml --out output/plantao_ba/ALERTA.mp4
           python scripts/qa_video.py output/plantao_ba/ALERTA.mp4
           test -s output/plantao_ba/CAPA.jpg
-      - name: Guardar evidências e mídia sem publicar
+      - name: Gerar legenda e chave do alerta
+        id: dup
+        if: ${{ steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && inputs.publicar)) && vars.AUTOMATION_ENABLED != 'false' }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, hashlib, json, os, pathlib, yaml
+          from zoneinfo import ZoneInfo
+          r = yaml.safe_load(pathlib.Path('output/plantao_ba/roteiro.yaml').read_text(encoding='utf-8'))
+          legenda = (r.get('legenda') or '').strip()
+          pathlib.Path('output/plantao_ba/LEGENDA.txt').write_text(legenda + '\n', encoding='utf-8')
+          chave = hashlib.sha256(legenda.encode()).hexdigest()[:24]
+          hoje = dt.datetime.now(ZoneInfo('America/Bahia')).date().isoformat()
+          reg = pathlib.Path('data/alertas_publicados.json')
+          doc = json.loads(reg.read_text()) if reg.exists() else {}
+          trava = pathlib.Path('data/trava_meta.json')
+          travado = trava.exists() and '"ativa": true' in trava.read_text()
+          # Política da rede: sem repetir o mesmo aviso e no máximo 1 alerta por dia.
+          ja = chave in doc or any(v.get('data') == hoje and v.get('status') == 'published' for v in doc.values())
+          seguir = bool(legenda) and not ja and not travado
+          print('chave', chave, 'ja_publicado_ou_cota_do_dia', ja, 'trava_meta', travado)
+          open(os.environ['GITHUB_OUTPUT'], 'a').write(f"seguir={'sim' if seguir else 'nao'}\nchave={chave}\nhoje={hoje}\n")
+          PY
+      - name: Janela de publicação do Instagram
+        id: janela
+        if: steps.dup.outputs.seguir == 'sim'
+        env:
+          IG_CONNECTED_AT: ${{ vars.IG_CONNECTED_AT }}
+        run: python3 -m scripts.janela_instagram
+      - name: Hospedar MP4 em Release público
+        id: media
+        if: steps.janela.outputs.liberada == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="reel-alerta-ba-${{ github.run_id }}"
+          gh release create "$TAG" output/plantao_ba/ALERTA.mp4 --title "$TAG" --notes "alerta-ba"
+          echo "url=https://github.com/${{ github.repository }}/releases/download/$TAG/ALERTA.mp4" >> "$GITHUB_OUTPUT"
+      - name: Publicar o Reel do alerta
+        id: publicar
+        if: steps.janela.outputs.liberada == 'true'
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
+          EXPECTED_IG_USERNAME: ${{ vars.EXPECTED_IG_USERNAME }}
+        run: |
+          set -o pipefail
+          python -m src.previsao.publish.cli --video-url "${{ steps.media.outputs.url }}" \
+            --caption-file output/plantao_ba/LEGENDA.txt --publish | tee output/plantao_ba/publicacao.log
+      - name: Publicar o alerta também nos Stories
+        if: ${{ success() && steps.publicar.outcome == 'success' && vars.RADAR_STORIES != 'false' }}
+        continue-on-error: true
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
+          EXPECTED_IG_USERNAME: ${{ vars.EXPECTED_IG_USERNAME }}
+        run: python -m scripts.publicar_story_radar --video-url "${{ steps.media.outputs.url }}"
+      - name: Registrar o alerta publicado
+        if: ${{ always() && steps.publicar.conclusion != 'skipped' && steps.janela.outputs.liberada == 'true' }}
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, datetime as dt
+          log = pathlib.Path('output/plantao_ba/publicacao.log')
+          m = re.search(r'media_id\W*(\d{6,})', log.read_text()) if log.exists() else None
+          reg = pathlib.Path('data/alertas_publicados.json'); doc = json.loads(reg.read_text()) if reg.exists() else {}
+          doc['${{ steps.dup.outputs.chave }}'] = {'data': '${{ steps.dup.outputs.hoje }}', 'media_id': m.group(1) if m else None,
+              'status': 'published' if m else 'incerto', 'em': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')}
+          reg.parent.mkdir(exist_ok=True)
+          reg.write_text(json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
+          PY
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/alertas_publicados.json data/trava_meta.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "alerta-ba: registro ${{ github.run_id }}"
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: Guardar evidências e mídia
         if: always()
         uses: actions/upload-artifact@v4
         with:
