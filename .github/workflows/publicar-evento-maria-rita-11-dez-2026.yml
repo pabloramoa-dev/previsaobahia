@@ -95,7 +95,7 @@ jobs:
           assert hashlib.sha256(check.content).hexdigest() == "2cdbeabced9466c3fdd87148ac00c8cbeed179696014308b367b1970531eed32", "Conteúdo diferente do MP4 aprovado"
           state = {"status":"reserved","profile":expected,"run_id":os.environ["GITHUB_RUN_ID"]}
           sv = save(state)
-          cid = graph("POST", user+"/media", data={"media_type":"REELS","video_url":url,"caption":caption,"share_to_feed":"true"})["id"]
+          cid = graph("POST", user+"/media", data={"media_type":"REELS","video_url":url,"caption":caption,"share_to_feed":"true","is_ai_generated":"true"})["id"]
           state.update(status="processing", container=cid)
           sv = save(state, sv)
           for _ in range(80):
