@@ -301,7 +301,7 @@ jobs:
           name: reel-${{ github.run_id }}
           path: output/
           # Vídeo preservado mesmo se a publicação falhar.
-          retention-days: 30
+          retention-days: 3
 
       # ---------------------------------------------------------- publicação
 
