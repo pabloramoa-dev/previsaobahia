@@ -113,6 +113,22 @@ jobs:
               code = historical_workflow(workflow, run["head_sha"])
               return ('gh release create "$TAG" saida/conteudo.mp4' in code and 'BASE="https://github.com/${{ github.repository }}/releases/download/$TAG"' in code and '--video-url "$BASE/conteudo.mp4"' in code and 'github.run_id' in code and 'github.run_attempt' in code)
           
+          # Auditoria individual cruzando o arquivo, workflow original e fila publicada.
+          AUDITADOS = {"884227183":["49498801671","sha256:edd004b38b8f4ac353d45c93d3154b557bf20a8ca1a6e8b1fb744a840a50d155","17916674619483693","6c88cd3a773be7defecaf2a851184a330f500af45bb44d63c0141b73dcd35435","2026-12-15T06:00:49-03:00","reel-49498801671"],"887124123":["49641204462","sha256:69e67a6053ed2ca246e67cda5a3ba2c77e9c917285bfa8ab6a7024cba5d011d1","18122766845167084","60c3a2676df66c22c1c16d80cf747e9bfefbd02af15249d10020d40aad2aadac","2026-12-15T18:00:48-03:00","reel-noite-49641204462"],"889575014":["49754744858","sha256:34be1f8ded271f7b07cf3fd01049e2676e59cfd5587d1270693e062160c3eefd","18126858869057724","804253ab79b870264e2f4e0278d329fbbeae95f8bc7fcca0f23f927b2d6128bc","2026-12-16T06:01:23-03:00","reel-49754744858"]}
+          def audited_weather(release, asset, rid, jobs):
+              item = AUDITADOS.get(str(asset.get("id")))
+              if not item or item[0] != rid or item[1] != asset.get("digest") or item[5] != release.get("tag_name") or asset.get("name") != "REEL.mp4":
+                  return False
+              rows = [r for r in editorial_receipts if r.get("dedupe_key") == item[3]]
+              if len(rows) != 1 or rows[0].get("status") != "published" or str(rows[0].get("media_id")) != str(item[2]) or rows[0].get("published_at") != item[4]:
+                  return False
+              if not dt(asset["updated_at"]) <= dt(item[4]) < cutoff:
+                  return False
+              steps = [s for j in jobs for s in j.get("steps", []) if s.get("conclusion")=="success"]
+              host = [s for s in steps if "Hospedar MP4 em Release" in s.get("name","")]
+              pub = [s for s in steps if s.get("name") == "Publicar o Reel do dia"]
+              return any(dt(s["started_at"]) <= dt(asset["created_at"]) <= dt(asset["updated_at"]) <= dt(s["completed_at"]) + timedelta(seconds=1) for s in host) and any(dt(s["started_at"]) <= dt(item[4]) <= dt(s["completed_at"]) + timedelta(seconds=1) for s in pub)
+          
           def release_run_proof(release, asset):
               m = re.search(r"(?<!\d)(\d{10,})(?:-\d+)?$", release["tag_name"])
               if not m:
@@ -126,6 +142,8 @@ jobs:
               jobs = pages(f"repos/{repo}/actions/runs/{rid}/jobs?filter=latest", "jobs")
               if not jobs or any(j.get("conclusion") not in ("success", "skipped") for j in jobs):
                   return False
+              if audited_weather(release, asset, rid, jobs):
+                  return True
               for job in jobs:
                   names = {s["name"] for s in job.get("steps", []) if s.get("conclusion") == "success" and (s["name"].startswith("Publicar ") or s["name"] == "Entregar MP4 à Meta")}
                   if not names:
