@@ -7,6 +7,10 @@ on:
     paths:
       - 'plantao_ba/**'
       - '.github/workflows/plantao_independente_ba.yml'
+  # Gatilho principal: cron-job.org às 13h40 (Brasília), POST /dispatches
+  # {"event_type":"alertas"}. O agendamento do GitHub atrasa horas: fica de reserva.
+  repository_dispatch:
+    types: [alertas]
   workflow_dispatch:
     inputs:
       publicar:
