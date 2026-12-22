@@ -43,7 +43,8 @@ def roteiro(rel):
     if not oficial:
         cidades=list(dict.fromkeys(x["local"] for x in rel["eventos"] if x["fonte"]==e["fonte"] and x["tipo"]==e["tipo"] and x["inicio"]<e["fim"] and x["fim"]>e["inicio"]))
     nivel=NIVEIS.get(e.get("severidade"),"AVISO OFICIAL") if oficial else "PREVISÃO ICON + GFS"
-    fonte=e["fonte"]; url=e["url"]
+    from fontes_reserva import rotulo_modelos
+    fonte=e["fonte"] if oficial else rotulo_modelos(); url=e["url"]
     area = ", ".join(cidades) if len(cidades)<=10 else f"{len(cidades)} municípios"
     falas=[{"cena":"abertura","fala":f"{titulo.capitalize()} na Bahia. {fonte}, nível {nivel.lower()}."}]
     if len(cidades)>10:
