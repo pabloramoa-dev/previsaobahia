@@ -63,11 +63,26 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q ffmpeg espeak-ng
           pip install -r requirements/test.txt -r requirements/comunicado.txt
+      # Modelo principal: 3D com Bia e Bira e a capa própria dos alertas (motor único
+      # no previsao-modelo). Se falhar, o vídeo normal abaixo entra de reserva.
+      # Desligar sem editar: variável ALERTA_3D=nao.
+      - name: Alerta em 3D com capa de alerta
+        id: alerta3d
+        if: steps.consulta.outputs.publicar == 'true'
+        continue-on-error: true
+        uses: pabloramoa-dev/previsao-modelo/.github/actions/alerta-3d@main
+        with:
+          roteiro: output/plantao_ba/roteiro.yaml
+          video: output/plantao_ba/ALERTA.mp4
+          capa: output/plantao_ba/CAPA.jpg
+          cenario: litoral
+          ligado: ${{ vars.ALERTA_3D || 'sim' }}
+          consulta: output/plantao_ba/consulta.json
       - name: Preparar HyperFrames
-        if: steps.consulta.outputs.publicar == 'true'
+        if: steps.consulta.outputs.publicar == 'true' && steps.alerta3d.outputs.usado != '3d'
         uses: ./.github/actions/setup-hyperframes
-      - name: Gerar alerta em vídeo com Bia e Bira
-        if: steps.consulta.outputs.publicar == 'true'
+      - name: Vídeo normal (reserva)
+        if: steps.consulta.outputs.publicar == 'true' && steps.alerta3d.outputs.usado != '3d'
         run: |
           python hyperframes/comunicado_dupla.py output/plantao_ba/roteiro.yaml --out output/plantao_ba/ALERTA.mp4
           python scripts/qa_video.py output/plantao_ba/ALERTA.mp4
@@ -107,8 +122,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="reel-alerta-ba-${{ github.run_id }}"
-          gh release create "$TAG" output/plantao_ba/ALERTA.mp4 --title "$TAG" --notes "alerta-ba"
+          gh release create "$TAG" output/plantao_ba/ALERTA.mp4 output/plantao_ba/CAPA.jpg --title "$TAG" --notes "alerta-ba"
           echo "url=https://github.com/${{ github.repository }}/releases/download/$TAG/ALERTA.mp4" >> "$GITHUB_OUTPUT"
+          echo "capa=https://github.com/${{ github.repository }}/releases/download/$TAG/CAPA.jpg" >> "$GITHUB_OUTPUT"
       - name: Publicar o Reel do alerta
         id: publicar
         if: steps.janela.outputs.liberada == 'true'
@@ -117,8 +133,10 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
           EXPECTED_IG_USERNAME: ${{ vars.EXPECTED_IG_USERNAME }}
+          PREVISAO_CAPA_URL: ${{ steps.media.outputs.capa }}
         run: |
           set -o pipefail
+          export PREVISAO_CAPA_MS=$(cat output/plantao_ba/capa_ms.txt 2>/dev/null || echo 0)
           python -m src.previsao.publish.cli --video-url "${{ steps.media.outputs.url }}" \
             --caption-file output/plantao_ba/LEGENDA.txt --publish | tee output/plantao_ba/publicacao.log
       - name: Publicar o alerta também nos Stories
