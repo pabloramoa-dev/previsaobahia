@@ -2679,11 +2679,226 @@
         "formato": "amanha_no_estado",
         "turno": "noite"
       }
+    },
+    {
+      "media_id": "18183709060451667",
+      "window": "24h",
+      "age_hours": 35.7,
+      "collected_at": "2026-12-24T20:42:51.885739+00:00",
+      "metrics": {
+        "reach": 109,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 127,
+        "follows": null,
+        "ig_reels_avg_watch_time": 4187,
+        "ig_reels_video_view_total_time": 481533,
+        "reels_skip_rate": 60.5,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Em Belmonte, máxima de 29 graus.",
+        "tema": "calor",
+        "cta": "Comente sua cidade que a gente responde.",
+        "duracao_s": 15.11,
+        "capa_s": 0.55,
+        "formato": "chove_onde",
+        "turno": "manha"
+      }
+    },
+    {
+      "media_id": "18655971550047261",
+      "window": "24h",
+      "age_hours": 45.23,
+      "collected_at": "2026-12-24T20:42:51.885739+00:00",
+      "metrics": {
+        "reach": 115,
+        "shares": 0,
+        "saved": 0,
+        "likes": 3,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 128,
+        "follows": null,
+        "ig_reels_avg_watch_time": 5497,
+        "ig_reels_video_view_total_time": 648750,
+        "reels_skip_rate": 70.1,
+        "likes_per_1000_reached": 26.09,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      }
+    },
+    {
+      "media_id": "18003929019064328",
+      "window": "24h",
+      "age_hours": 47.7,
+      "collected_at": "2026-12-24T20:42:51.885739+00:00",
+      "metrics": {
+        "reach": 559,
+        "shares": 1,
+        "saved": 0,
+        "likes": 12,
+        "comments": 0,
+        "shares_per_1000_reached": 1.79,
+        "views": 692,
+        "follows": null,
+        "ig_reels_avg_watch_time": 6848,
+        "ig_reels_video_view_total_time": 4040332,
+        "reels_skip_rate": 54.5,
+        "likes_per_1000_reached": 21.47,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Amanhã na Bahia: calor forte, com até 39 graus. A temperatura fica parecida com a de hoje.",
+        "tema": "calor",
+        "cta": "Comente sua cidade que a gente responde.",
+        "duracao_s": 25.42,
+        "capa_s": 0.55,
+        "formato": "amanha_no_estado",
+        "turno": "noite"
+      }
+    },
+    {
+      "media_id": "18107984507456765",
+      "window": "72h",
+      "age_hours": 75.03,
+      "collected_at": "2026-12-24T20:42:51.885739+00:00",
+      "metrics": {
+        "reach": 37,
+        "shares": 0,
+        "saved": 0,
+        "likes": 1,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 41,
+        "follows": null,
+        "ig_reels_avg_watch_time": 98693,
+        "ig_reels_video_view_total_time": 3849030,
+        "reels_skip_rate": 42.1,
+        "likes_per_1000_reached": 27.03,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      }
+    },
+    {
+      "media_id": "18151488355599232",
+      "window": "72h",
+      "age_hours": 83.7,
+      "collected_at": "2026-12-24T20:42:51.885739+00:00",
+      "metrics": {
+        "reach": 315,
+        "shares": 0,
+        "saved": 1,
+        "likes": 7,
+        "comments": 7,
+        "shares_per_1000_reached": 0.0,
+        "views": 392,
+        "follows": null,
+        "ig_reels_avg_watch_time": 6700,
+        "ig_reels_video_view_total_time": 2211290,
+        "reels_skip_rate": 60.2,
+        "likes_per_1000_reached": 22.22,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 3.17,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Em Juazeiro, máxima de 38 graus.",
+        "tema": "calor",
+        "cta": "Comente sua cidade que a gente responde.",
+        "duracao_s": 17.33,
+        "capa_s": 0.55,
+        "formato": "chove_onde",
+        "turno": "manha"
+      }
+    },
+    {
+      "media_id": "18085561043746254",
+      "window": "72h",
+      "age_hours": 91.13,
+      "collected_at": "2026-12-24T20:42:51.885739+00:00",
+      "metrics": {
+        "reach": 130,
+        "shares": 1,
+        "saved": 0,
+        "likes": 7,
+        "comments": 0,
+        "shares_per_1000_reached": 7.69,
+        "views": 145,
+        "follows": null,
+        "ig_reels_avg_watch_time": 8427,
+        "ig_reels_video_view_total_time": 1120881,
+        "reels_skip_rate": 50,
+        "likes_per_1000_reached": 53.85,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      }
+    },
+    {
+      "media_id": "18114776329911209",
+      "window": "72h",
+      "age_hours": 95.7,
+      "collected_at": "2026-12-24T20:42:51.885739+00:00",
+      "metrics": {
+        "reach": 4004,
+        "shares": 4,
+        "saved": 7,
+        "likes": 99,
+        "comments": 49,
+        "shares_per_1000_reached": 1.0,
+        "views": 5130,
+        "follows": null,
+        "ig_reels_avg_watch_time": 10979,
+        "ig_reels_video_view_total_time": 46960902,
+        "reels_skip_rate": 52.2,
+        "likes_per_1000_reached": 24.73,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 1.75,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Amanhã na Bahia: calor forte, com até 40 graus e chuva em vários momentos do dia. A temperatura fica parecida com a de hoje. E, diferente de hoje, amanhã tem chuva.",
+        "tema": "chuva",
+        "cta": "Comente sua cidade que a gente responde.",
+        "duracao_s": 35.05,
+        "capa_s": 0.55,
+        "formato": "amanha_no_estado",
+        "turno": "noite"
+      }
     }
   ],
   "status": "ok",
   "errors": [],
-  "updated_at": "2026-12-23T20:45:51.879693+00:00",
+  "updated_at": "2026-12-24T20:42:51.885739+00:00",
   "account": "previsaoba",
   "comparacao_semanal_ganchos": [
     {
@@ -2691,28 +2906,28 @@
       "formato": "amanha_no_estado",
       "turno": "noite",
       "janela": "24h",
-      "amostra": 1,
+      "amostra": 2,
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
-          "mediana": 0.0,
-          "n": 1
+          "mediana": 0.9,
+          "n": 2
         },
         "likes_per_1000_reached": {
-          "mediana": 23.44,
-          "n": 1
+          "mediana": 22.45,
+          "n": 2
         },
         "saved_per_1000_reached": {
           "mediana": 0.0,
-          "n": 1
+          "n": 2
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 7122,
-          "n": 1
+          "mediana": 6985.0,
+          "n": 2
         },
         "reels_skip_rate": {
-          "mediana": 56.3,
-          "n": 1
+          "mediana": 55.4,
+          "n": 2
         }
       }
     },
@@ -2729,7 +2944,7 @@
           "n": 6
         },
         "likes_per_1000_reached": {
-          "mediana": 19.35,
+          "mediana": 15.53,
           "n": 6
         },
         "saved_per_1000_reached": {
@@ -2737,7 +2952,7 @@
           "n": 6
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 7030.0,
+          "mediana": 6461.5,
           "n": 6
         },
         "reels_skip_rate": {
@@ -2759,7 +2974,7 @@
           "n": 4
         },
         "likes_per_1000_reached": {
-          "mediana": 12.41,
+          "mediana": 15.38,
           "n": 4
         },
         "saved_per_1000_reached": {
@@ -2767,7 +2982,7 @@
           "n": 4
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 6682.5,
+          "mediana": 6378.5,
           "n": 4
         },
         "reels_skip_rate": {
@@ -2811,88 +3026,28 @@
       "formato": "amanha_no_estado",
       "turno": "noite",
       "janela": "72h",
-      "amostra": 3,
+      "amostra": 4,
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
-          "mediana": 3.53,
-          "n": 3
+          "mediana": 2.48,
+          "n": 4
         },
         "likes_per_1000_reached": {
-          "mediana": 28.76,
-          "n": 3
+          "mediana": 26.75,
+          "n": 4
         },
         "saved_per_1000_reached": {
-          "mediana": 1.33,
-          "n": 3
+          "mediana": 1.54,
+          "n": 4
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 11694,
-          "n": 3
+          "mediana": 11336.5,
+          "n": 4
         },
         "reels_skip_rate": {
-          "mediana": 47.8,
-          "n": 3
-        }
-      }
-    },
-    {
-      "tema": "temperatura",
-      "formato": "amanha_no_estado",
-      "turno": "noite",
-      "janela": "24h",
-      "amostra": 1,
-      "interpretacao": "amostra pequena",
-      "indicadores": {
-        "shares_per_1000_reached": {
-          "mediana": 3.52,
-          "n": 1
-        },
-        "likes_per_1000_reached": {
-          "mediana": 14.08,
-          "n": 1
-        },
-        "saved_per_1000_reached": {
-          "mediana": 0.0,
-          "n": 1
-        },
-        "ig_reels_avg_watch_time": {
-          "mediana": 7427,
-          "n": 1
-        },
-        "reels_skip_rate": {
-          "mediana": 45.5,
-          "n": 1
-        }
-      }
-    },
-    {
-      "tema": "temperatura",
-      "formato": "amanha_no_estado",
-      "turno": "noite",
-      "janela": "72h",
-      "amostra": 1,
-      "interpretacao": "amostra pequena",
-      "indicadores": {
-        "shares_per_1000_reached": {
-          "mediana": 3.52,
-          "n": 1
-        },
-        "likes_per_1000_reached": {
-          "mediana": 14.08,
-          "n": 1
-        },
-        "saved_per_1000_reached": {
-          "mediana": 0.0,
-          "n": 1
-        },
-        "ig_reels_avg_watch_time": {
-          "mediana": 7427,
-          "n": 1
-        },
-        "reels_skip_rate": {
-          "mediana": 45.5,
-          "n": 1
+          "mediana": 49.65,
+          "n": 4
         }
       }
     }
