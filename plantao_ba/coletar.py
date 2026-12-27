@@ -257,6 +257,8 @@ def verificar():
     niveis={"Extreme":3,"Severe":2,"Moderate":1,"Minor":0,"Unknown":0}
     oficiais.sort(key=lambda a:(-niveis.get(a["severidade"],0),-PRIORIDADE[a["tipo"]]))
     oficiais,_motivo_politica=_pol_oficiais(oficiais,agora)
+    from alerta_amanha import completar
+    oficiais=completar(oficiais,agora,cadastro)   # opcional: sem ele o alerta sai igual
     eventos=oficiais+_pol_modelos(previstos,agora)
     rel={"emitido_em":agora.isoformat(),"data":agora.date().isoformat(),"canal":"@previsaoba",
          "eventos":eventos,"publicar":bool(eventos),"publicacao_real":False,"avisos_oficiais":oficiais,
