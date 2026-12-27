@@ -8,7 +8,7 @@ import yaml
 
 OUT=Path("output/plantao_ba")
 TZ=ZoneInfo("America/Bahia")
-TITULOS={"ciclone":"AVISO DE CICLONE","granizo":"RISCO DE GRANIZO","temporal":"RISCO DE TEMPORAL",
+TITULOS={"calor":"ONDA DE CALOR","ciclone":"AVISO DE CICLONE","granizo":"RISCO DE GRANIZO","temporal":"RISCO DE TEMPORAL",
 "chuva":"CHUVA INTENSA","vento":"VENTOS FORTES","inundacao":"RISCO DE INUNDAÇÃO",
 "alagamento":"RISCO DE ALAGAMENTO","enxurrada":"RISCO DE ENXURRADA","tornado":"RISCO DE TORNADO"}
 NIVEIS={"Extreme":"VERMELHO · GRANDE PERIGO","Severe":"LARANJA · PERIGO","Moderate":"AMARELO · PERIGO POTENCIAL","Minor":"AVISO OFICIAL","Unknown":"AVISO OFICIAL"}

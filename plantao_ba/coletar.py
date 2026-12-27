@@ -26,14 +26,14 @@ def locais():
 MODELOS=("icon_seamless","gfs_seamless")
 INMET="https://apiprevmet3.inmet.gov.br/avisos/ativos"
 API="https://api.open-meteo.com/v1/forecast"
-TIPOS={"TEMPESTADE":"temporal","CHUVAS INTENSAS":"chuva",
+TIPOS={"ONDA DE CALOR":"calor","TEMPESTADE":"temporal","CHUVAS INTENSAS":"chuva",
        "ACUMULADO DE CHUVA":"chuva","GRANIZO":"granizo",
        "VENDAVAL":"vento","CICLONE":"ciclone",
        "CICLONE EXTRATROPICAL":"ciclone",
        "CICLONE TROPICAL":"ciclone","CICLONE SUBTROPICAL":"ciclone",
        "INUNDACAO":"inundacao","ALAGAMENTO":"alagamento","ENXURRADA":"enxurrada",
        "TORNADO":"tornado","TRANSBORDAMENTO":"inundacao"}
-PRIORIDADE={"tornado":9,"inundacao":8,"enxurrada":8,"alagamento":7,"ciclone":6,"granizo":5,"temporal":4,"chuva":3,"vento":2}
+PRIORIDADE={"calor":4,"tornado":9,"inundacao":8,"enxurrada":8,"alagamento":7,"ciclone":6,"granizo":5,"temporal":4,"chuva":3,"vento":2}
 NS={"c":"urn:oasis:names:tc:emergency:cap:1.2"}
 
 def normal(s):
