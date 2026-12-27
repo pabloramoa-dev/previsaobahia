@@ -3199,11 +3199,151 @@
         "formato": "amanha_no_estado",
         "turno": "noite"
       }
+    },
+    {
+      "media_id": "18185783431430613",
+      "window": "24h",
+      "age_hours": 34.85,
+      "collected_at": "2026-12-27T19:51:43.340668+00:00",
+      "metrics": {
+        "reach": 1026,
+        "shares": 1,
+        "saved": 0,
+        "likes": 23,
+        "comments": 27,
+        "shares_per_1000_reached": 0.97,
+        "views": 1283,
+        "follows": null,
+        "ig_reels_avg_watch_time": 7914,
+        "ig_reels_video_view_total_time": 8500620,
+        "reels_skip_rate": 55.8,
+        "likes_per_1000_reached": 22.42,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Em Salvador, máxima de 29 graus.",
+        "tema": "calor",
+        "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+        "duracao_s": 18.4,
+        "capa_s": 0.55,
+        "formato": "chove_onde",
+        "turno": "manha"
+      }
+    },
+    {
+      "media_id": "18222510451363357",
+      "window": "24h",
+      "age_hours": 46.85,
+      "collected_at": "2026-12-27T19:51:43.340668+00:00",
+      "metrics": {
+        "reach": 2719,
+        "shares": 9,
+        "saved": 6,
+        "likes": 63,
+        "comments": 48,
+        "shares_per_1000_reached": 3.31,
+        "views": 3672,
+        "follows": null,
+        "ig_reels_avg_watch_time": 11121,
+        "ig_reels_video_view_total_time": 33496561,
+        "reels_skip_rate": 54.3,
+        "likes_per_1000_reached": 23.17,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 2.21,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Amanhã na Bahia: calor forte, com até 39 graus. A temperatura fica parecida com a de hoje.",
+        "tema": "calor",
+        "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+        "duracao_s": 31.22,
+        "capa_s": 0.55,
+        "formato": "amanha_no_estado",
+        "turno": "noite"
+      }
+    },
+    {
+      "media_id": "17972773407226353",
+      "window": "72h",
+      "age_hours": 82.85,
+      "collected_at": "2026-12-27T19:51:43.340668+00:00",
+      "metrics": {
+        "reach": 120,
+        "shares": 0,
+        "saved": 0,
+        "likes": 2,
+        "comments": 2,
+        "shares_per_1000_reached": 0.0,
+        "views": 142,
+        "follows": null,
+        "ig_reels_avg_watch_time": 4350,
+        "ig_reels_video_view_total_time": 526465,
+        "reels_skip_rate": 68.3,
+        "likes_per_1000_reached": 16.67,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Em Jiquiriçá, máxima de 30 graus.",
+        "tema": "calor",
+        "cta": "Comente sua cidade que a gente responde.",
+        "duracao_s": 16.95,
+        "capa_s": 0.55,
+        "formato": "chove_onde",
+        "turno": "manha"
+      }
+    },
+    {
+      "media_id": "18061470563584482",
+      "window": "72h",
+      "age_hours": 94.85,
+      "collected_at": "2026-12-27T19:51:43.340668+00:00",
+      "metrics": {
+        "reach": 1028,
+        "shares": 7,
+        "saved": 1,
+        "likes": 26,
+        "comments": 11,
+        "shares_per_1000_reached": 6.81,
+        "views": 1307,
+        "follows": null,
+        "ig_reels_avg_watch_time": 7746,
+        "ig_reels_video_view_total_time": 8443673,
+        "reels_skip_rate": 53.8,
+        "likes_per_1000_reached": 25.29,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.97,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Amanhã na Bahia: sensação de até 43 graus. A temperatura fica parecida com a de hoje. E a chuva de hoje dá uma trégua.",
+        "tema": "chuva",
+        "cta": "Comente sua cidade que a gente responde.",
+        "duracao_s": 24.58,
+        "capa_s": 0.55,
+        "formato": "amanha_no_estado",
+        "turno": "noite"
+      }
     }
   ],
   "status": "ok",
   "errors": [],
-  "updated_at": "2026-12-26T19:27:40.721054+00:00",
+  "updated_at": "2026-12-27T19:51:43.340668+00:00",
   "account": "previsaoba",
   "comparacao_semanal_ganchos": [
     {
@@ -3211,28 +3351,28 @@
       "formato": "amanha_no_estado",
       "turno": "noite",
       "janela": "24h",
-      "amostra": 3,
+      "amostra": 4,
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
-          "mediana": 0.0,
-          "n": 3
+          "mediana": 0.9,
+          "n": 4
         },
         "likes_per_1000_reached": {
-          "mediana": 21.47,
-          "n": 3
+          "mediana": 22.32,
+          "n": 4
         },
         "saved_per_1000_reached": {
-          "mediana": 0.0,
-          "n": 3
+          "mediana": 1.1,
+          "n": 4
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 6848,
-          "n": 3
+          "mediana": 6985.0,
+          "n": 4
         },
         "reels_skip_rate": {
-          "mediana": 56.3,
-          "n": 3
+          "mediana": 55.4,
+          "n": 4
         }
       }
     },
@@ -3279,7 +3419,7 @@
           "n": 6
         },
         "likes_per_1000_reached": {
-          "mediana": 17.39,
+          "mediana": 19.91,
           "n": 6
         },
         "saved_per_1000_reached": {
@@ -3287,7 +3427,7 @@
           "n": 6
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 5225.0,
+          "mediana": 5548.5,
           "n": 6
         },
         "reels_skip_rate": {
@@ -3309,7 +3449,7 @@
           "n": 4
         },
         "likes_per_1000_reached": {
-          "mediana": 15.38,
+          "mediana": 19.45,
           "n": 4
         },
         "saved_per_1000_reached": {
@@ -3317,11 +3457,11 @@
           "n": 4
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 6378.5,
+          "mediana": 5525.0,
           "n": 4
         },
         "reels_skip_rate": {
-          "mediana": 60.55,
+          "mediana": 61.8,
           "n": 4
         }
       }
@@ -3331,28 +3471,28 @@
       "formato": "amanha_no_estado",
       "turno": "noite",
       "janela": "24h",
-      "amostra": 3,
+      "amostra": 2,
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
-          "mediana": 3.54,
-          "n": 3
+          "mediana": 3.93,
+          "n": 2
         },
         "likes_per_1000_reached": {
-          "mediana": 25.04,
-          "n": 3
+          "mediana": 25.21,
+          "n": 2
         },
         "saved_per_1000_reached": {
-          "mediana": 1.33,
-          "n": 3
+          "mediana": 1.25,
+          "n": 2
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 11039,
-          "n": 3
+          "mediana": 9401.5,
+          "n": 2
         },
         "reels_skip_rate": {
-          "mediana": 51.8,
-          "n": 3
+          "mediana": 52.8,
+          "n": 2
         }
       }
     },
@@ -3365,23 +3505,23 @@
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
-          "mediana": 2.26,
+          "mediana": 3.9,
           "n": 2
         },
         "likes_per_1000_reached": {
-          "mediana": 23.41,
+          "mediana": 25.01,
           "n": 2
         },
         "saved_per_1000_reached": {
-          "mediana": 1.54,
+          "mediana": 1.36,
           "n": 2
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 11336.5,
+          "mediana": 9362.5,
           "n": 2
         },
         "reels_skip_rate": {
-          "mediana": 51.85,
+          "mediana": 53.0,
           "n": 2
         }
       }
