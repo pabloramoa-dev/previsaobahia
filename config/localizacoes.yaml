@@ -3,9 +3,11 @@
 # Regra do titular (30/12/2026): todo Reel sai com a capital do estado.
 # `id` é o ID do lugar no Instagram/Facebook, enviado como `location_id` na
 # criação do container; conferido em instagram.com/explore/locations/<id>/.
+# Precisa ser ID longo, de Página do Facebook: a Meta recusa os IDs curtos
+# (9 dígitos) com "not a valid location page ID", mesmo abrindo no Instagram.
 # Se a Meta recusar o lugar, o Reel sai sem localização.
 # Para desligar tudo: ativo: false
 ativo: true
 reserva: salvador
 cidades:
-  salvador: {nome: Salvador, id: '213287181'}
+  salvador: {nome: Salvador, id: '109719992388360'}
