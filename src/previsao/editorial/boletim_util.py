@@ -546,9 +546,6 @@ def legenda_util(snapshot, batidas, amanha, assinatura='', hashtags=''):
             extra = f" · chuva {c['hora_chuva']}" if c.get('hora_chuva') else ''
             sens = f" · sensação {c['sensacao']}°" if c.get('sensacao') else ''
             linhas.append(f"📍 {c['nome']}: {c['min']:g}° a {c['max']:g}°{sens}{extra}")
-    dica = next((x for x in batidas[1:] if x['tipo'] == 'nenhum'), None)
-    if dica:
-        linhas += ['', '💡 ' + dica['legenda']]
     cta = next((x for x in batidas if x['tipo'] == 'cta'), None)
     if cta:
         linhas += ['', cta['legenda'] + ' 👇']

@@ -186,7 +186,7 @@ def test_pauta_diaria_fica_pronta_e_a_legenda_credita_a_fonte(snapshot):
         assert '%' not in legenda
 
 
-def test_dica_pratica_sai_do_volume(snapshot, snapshot_seco):
-    assert 'LEVE GUARDA-CHUVA' in tips(snapshot['forecast']['today']['locations'])
-    assert not any('CHUV' in t or 'CHOVER' in t
-                   for t in tips(snapshot_seco['forecast']['today']['locations']))
+def test_quadro_sem_conselhos_mesmo_com_chuva_e_calor(snapshot, snapshot_seco):
+    assert tips(snapshot['forecast']['today']['locations']) == []
+    assert tips(snapshot_seco['forecast']['today']['locations']) == []
+    assert tips([{'rain_probability_pct': 90, 'rain_mm': 55, 'max_c': 39, 'uv_index_max': 10}]) == []
