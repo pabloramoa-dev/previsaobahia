@@ -14,7 +14,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import state
+from . import localizacao, state
 from .. import estado
 from .instagram import (already_published_caption, caption_hash, confirm_media,
                         create_reel, publish, verify_destination, wait_ready)
@@ -61,7 +61,16 @@ def main() -> None:
     # Antes de media_publish nada foi ao ar: falha aqui devolve o item para a fila.
     try:
         container = create_reel(args.video_url, caption)
-        wait_ready(container)
+        try:
+            wait_ready(container)
+        except RuntimeError as exc:
+            # Container recusado no processamento: nada foi ao ar. Refaz uma
+            # vez sem a localização, que é opcional.
+            if str(exc) != 'container ERROR' or localizacao.escolher(caption) is None:
+                raise
+            print('::warning::container com localização falhou; refazendo sem ela')
+            container = create_reel(args.video_url, caption, com_localizacao=False)
+            wait_ready(container)
     except BaseException as exc:
         if args.queue:
             state.release(args.queue, key, f'falha antes de publicar: {type(exc).__name__}')

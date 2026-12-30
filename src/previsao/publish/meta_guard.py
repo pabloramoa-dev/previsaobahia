@@ -188,8 +188,12 @@ def _retry_after(resp: requests.Response) -> int | None:
 
 
 def chamar(metodo: str, url: str, *, operacao: str, seguro_repetir: bool,
-           dormir=time.sleep, **kwargs) -> dict[str, Any]:
-    """Faz a chamada com a política acima e devolve o JSON."""
+           dormir=time.sleep, sem_trava_se=None, **kwargs) -> dict[str, Any]:
+    """Faz a chamada com a política acima e devolve o JSON.
+
+    `sem_trava_se(falha)`: recusa de um parâmetro opcional (ex.: localização),
+    que o chamador resolve sem ele; levanta o erro sem travar o canal.
+    """
     exigir_sem_trava()
     kwargs.setdefault("timeout", 30)
     esperas = list(ESPERAS_TRANSITORIAS) if seguro_repetir else []
@@ -222,6 +226,8 @@ def chamar(metodo: str, url: str, *, operacao: str, seguro_repetir: bool,
         falha = MetaErro(operacao, resp.status_code, erro, classe,
                          retry_after=espera_meta if classe == "limite" else None)
         print(falha.resumo())
+        if sem_trava_se is not None and sem_trava_se(falha):
+            raise falha
         if classe in ("bloqueante", "limite"):
             if classe == "limite" and not falha.retry_after:
                 falha.retry_after = 3600  # sem Retry-After: uma hora de respiro

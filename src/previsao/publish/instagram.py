@@ -2,7 +2,8 @@ from __future__ import annotations
 import os, time, hashlib
 
 from .. import estado
-from .meta_guard import chamar
+from . import localizacao
+from .meta_guard import CODIGOS_MIDIA, SUBCODIGOS_BLOQUEANTES, MetaErro, chamar
 
 
 def _cfg():
@@ -37,7 +38,21 @@ def verify_destination() -> dict:
     return data
 
 
-def create_reel(video_url: str, caption: str) -> str:
+def _recusa_da_localizacao(falha: MetaErro) -> bool:
+    """A falha pode ser só do `location_id`? Então vale tentar sem ele.
+
+    Token inválido, conta restrita, limite de uso e problema de vídeo ficam de
+    fora e seguem a política normal. Se a causa for outra, a tentativa sem
+    localização falha igual e aí a trava é gravada.
+    """
+    if falha.classe == "limite" or falha.status == 401:
+        return False
+    if falha.code in {1, 102, 190, 368} | CODIGOS_MIDIA or falha.subcode in SUBCODIGOS_BLOQUEANTES:
+        return False
+    return falha.classe in ("bloqueante", "transitorio") or "location" in falha.mensagem.casefold()
+
+
+def create_reel(video_url: str, caption: str, com_localizacao: bool = True) -> str:
     user, token, version, _ = _cfg()
     corpo = {
         "media_type":"REELS", "video_url":video_url, "caption":caption,
@@ -50,6 +65,21 @@ def create_reel(video_url: str, caption: str) -> str:
         corpo["thumb_offset"] = capa_ms
     if capa_url:
         corpo["cover_url"] = capa_url
+    lugar = localizacao.escolher(caption) if com_localizacao else None
+    if lugar:
+        try:
+            # Uma tentativa só: em falha, o Reel segue sem a localização.
+            cid = chamar("POST", f"{base_url(version)}/{user}/media",
+                         operacao="criar_container_com_localizacao", seguro_repetir=False,
+                         sem_trava_se=_recusa_da_localizacao,
+                         data={**corpo, "location_id": lugar["id"]})["id"]
+            print("localizacao=", lugar["nome"], lugar["id"])
+            return cid
+        except MetaErro as falha:
+            if not _recusa_da_localizacao(falha):
+                raise
+            print(f"::warning title=Localização recusada::{lugar['nome']} ({lugar['id']}): "
+                  f"HTTP {falha.status} code={falha.code}; Reel segue sem localização")
     # Container ainda não vai ao ar: repetir só deixa um container órfão.
     return chamar("POST", f"{base_url(version)}/{user}/media", operacao="criar_container",
                   seguro_repetir=True, data=corpo)["id"]
