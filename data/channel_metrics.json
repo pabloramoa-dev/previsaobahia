@@ -4265,11 +4265,397 @@
         "formato": "chove_onde",
         "turno": "manha"
       }
+    },
+    {
+      "media_id": "18100712954695234",
+      "window": "24h",
+      "age_hours": 24.54,
+      "collected_at": "2027-01-01T21:43:44.871045+00:00",
+      "metrics": {
+        "reach": 122,
+        "shares": 0,
+        "saved": 1,
+        "likes": 1,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 134,
+        "follows": null,
+        "ig_reels_avg_watch_time": 5097,
+        "ig_reels_video_view_total_time": 637241,
+        "reels_skip_rate": 53.6,
+        "likes_per_1000_reached": 8.2,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 8.2,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Amanhã tem alerta vermelho de onda de calor na Bahia, principalmente em Barreiras, Luís Eduardo Magalhães e Guanambi.",
+        "tema": "calor",
+        "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+        "duracao_s": 45.54,
+        "capa_s": 1.6,
+        "aviso": {
+          "evento": "onda de calor",
+          "cor": "vermelho",
+          "faladas": [
+            "Barreiras",
+            "Luís Eduardo Magalhães",
+            "Guanambi"
+          ],
+          "cidades": [
+            "Abaíra",
+            "América Dourada",
+            "Anagé",
+            "Andaraí",
+            "Angical",
+            "Aracatu",
+            "Baianópolis",
+            "Barra",
+            "Barra da Estiva",
+            "Barra do Mendes",
+            "Barreiras",
+            "Barro Alto",
+            "Belo Campo",
+            "Boa Vista do Tupim",
+            "Bom Jesus da Lapa",
+            "Boninal",
+            "Bonito",
+            "Boquira",
+            "Botuporã",
+            "Brejolândia",
+            "Brotas de Macaúbas",
+            "Brumado",
+            "Buritirama",
+            "Caculé",
+            "Caetité",
+            "Cafarnaum",
+            "Campo Alegre de Lourdes",
+            "Canápolis",
+            "Canarana",
+            "Candiba",
+            "Cândido Sales",
+            "Caraíbas",
+            "Carinhanha",
+            "Catolândia",
+            "Caturama",
+            "Central",
+            "Cocos",
+            "Condeúba",
+            "Contendas do Sincorá",
+            "Cordeiros",
+            "Coribe",
+            "Correntina",
+            "Cotegipe",
+            "Cristópolis",
+            "Dom Basílio",
+            "Érico Cardoso",
+            "Feira da Mata",
+            "Formosa do Rio Preto",
+            "Gentio do Ouro",
+            "Guajeru",
+            "Guanambi",
+            "Ibiassucê",
+            "Ibicoara",
+            "Ibipeba",
+            "Ibipitanga",
+            "Ibitiara",
+            "Ibititá",
+            "Ibotirama",
+            "Igaporã",
+            "Ipupiara",
+            "Iramaia",
+            "Iraquara",
+            "Irecê",
+            "Itaeté",
+            "Itaguaçu da Bahia",
+            "Ituaçu",
+            "Iuiu",
+            "Jaborandi",
+            "Jacaraci",
+            "João Dourado",
+            "Jussara",
+            "Jussiape",
+            "Lagoa Real",
+            "Lajedinho",
+            "Lapão",
+            "Lençóis",
+            "Licínio de Almeida",
+            "Livramento de Nossa Senhora",
+            "Luís Eduardo Magalhães",
+            "Macaúbas",
+            "Maetinga",
+            "Malhada",
+            "Malhada de Pedras",
+            "Mansidão",
+            "Matina",
+            "Morpará",
+            "Morro do Chapéu",
+            "Mortugaba",
+            "Mucugê",
+            "Mulungu do Morro",
+            "Muquém do São Francisco",
+            "Nova Redenção",
+            "Novo Horizonte",
+            "Oliveira dos Brejinhos",
+            "Palmas de Monte Alto",
+            "Palmeiras",
+            "Paramirim",
+            "Paratinga",
+            "Piatã",
+            "Pilão Arcado",
+            "Pindaí",
+            "Piripá",
+            "Presidente Dutra",
+            "Presidente Jânio Quadros",
+            "Remanso",
+            "Riachão das Neves",
+            "Riacho de Santana",
+            "Rio de Contas",
+            "Rio do Antônio",
+            "Rio do Pires",
+            "Santa Maria da Vitória",
+            "Santa Rita de Cássia",
+            "Santana",
+            "São Desidério",
+            "São Félix do Coribe",
+            "São Gabriel",
+            "Seabra",
+            "Sebastião Laranjeiras",
+            "Sento Sé",
+            "Serra do Ramalho",
+            "Serra Dourada",
+            "Sítio do Mato",
+            "Souto Soares",
+            "Tabocas do Brejo Velho",
+            "Tanhaçu",
+            "Tanque Novo",
+            "Tremedal",
+            "Uibaí",
+            "Urandi",
+            "Utinga",
+            "Wagner",
+            "Wanderley",
+            "Xique-Xique"
+          ],
+          "inicio": "2026-12-27T08:45:00-03:00",
+          "fim": "2027-01-02T23:59:00-03:00"
+        },
+        "formato": "amanha_no_estado",
+        "turno": "noite"
+      }
+    },
+    {
+      "media_id": "17930263545530864",
+      "window": "24h",
+      "age_hours": 28.85,
+      "collected_at": "2027-01-01T21:43:44.871045+00:00",
+      "metrics": {
+        "reach": 116,
+        "shares": 0,
+        "saved": 0,
+        "likes": 2,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 130,
+        "follows": null,
+        "ig_reels_avg_watch_time": 3928,
+        "ig_reels_video_view_total_time": 463595,
+        "reels_skip_rate": 74.4,
+        "likes_per_1000_reached": 17.24,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      }
+    },
+    {
+      "media_id": "17979048624189801",
+      "window": "24h",
+      "age_hours": 36.72,
+      "collected_at": "2027-01-01T21:43:44.871045+00:00",
+      "metrics": {
+        "reach": 172,
+        "shares": 1,
+        "saved": 0,
+        "likes": 4,
+        "comments": 4,
+        "shares_per_1000_reached": 5.81,
+        "views": 193,
+        "follows": null,
+        "ig_reels_avg_watch_time": 4815,
+        "ig_reels_video_view_total_time": 842740,
+        "reels_skip_rate": 65.7,
+        "likes_per_1000_reached": 23.26,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Em Muquém de São Francisco, máxima de 37 graus.",
+        "tema": "calor",
+        "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+        "duracao_s": 18.7,
+        "capa_s": 0.55,
+        "formato": "chove_onde",
+        "turno": "manha"
+      }
+    },
+    {
+      "media_id": "18133840372655170",
+      "window": "24h",
+      "age_hours": 46.74,
+      "collected_at": "2027-01-01T21:43:44.871045+00:00",
+      "metrics": {
+        "reach": 62,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 78,
+        "follows": null,
+        "ig_reels_avg_watch_time": 6353,
+        "ig_reels_video_view_total_time": 400242,
+        "reels_skip_rate": 60.3,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      }
+    },
+    {
+      "media_id": "18156322543646686",
+      "window": "72h",
+      "age_hours": 72.52,
+      "collected_at": "2027-01-01T21:43:44.871045+00:00",
+      "metrics": {
+        "reach": 248,
+        "shares": 0,
+        "saved": 0,
+        "likes": 5,
+        "comments": 4,
+        "shares_per_1000_reached": 0.0,
+        "views": 299,
+        "follows": null,
+        "ig_reels_avg_watch_time": 6940,
+        "ig_reels_video_view_total_time": 1894672,
+        "reels_skip_rate": 59,
+        "likes_per_1000_reached": 20.16,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Amanhã tem alerta vermelho de onda de calor na Bahia, principalmente em Barreiras, Luís Eduardo Magalhães e Guanambi.",
+        "tema": "calor",
+        "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+        "duracao_s": 48.84,
+        "capa_s": 1.6,
+        "formato": "amanha_no_estado",
+        "turno": "noite"
+      }
+    },
+    {
+      "media_id": "18104879651656705",
+      "window": "72h",
+      "age_hours": 76.84,
+      "collected_at": "2027-01-01T21:43:44.871045+00:00",
+      "metrics": {
+        "reach": 340,
+        "shares": 1,
+        "saved": 0,
+        "likes": 1,
+        "comments": 4,
+        "shares_per_1000_reached": 2.94,
+        "views": 411,
+        "follows": null,
+        "ig_reels_avg_watch_time": 7541,
+        "ig_reels_video_view_total_time": 2707347,
+        "reels_skip_rate": 62.4,
+        "likes_per_1000_reached": 2.94,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      }
+    },
+    {
+      "media_id": "17923077336501212",
+      "window": "72h",
+      "age_hours": 84.7,
+      "collected_at": "2027-01-01T21:43:44.871045+00:00",
+      "metrics": {
+        "reach": 236,
+        "shares": 0,
+        "saved": 0,
+        "likes": 6,
+        "comments": 2,
+        "shares_per_1000_reached": 0.0,
+        "views": 282,
+        "follows": null,
+        "ig_reels_avg_watch_time": 10477,
+        "ig_reels_video_view_total_time": 2588044,
+        "reels_skip_rate": 50,
+        "likes_per_1000_reached": 25.42,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Em Vitória da Conquista, máxima de 27 graus.",
+        "tema": "calor",
+        "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+        "duracao_s": 19.04,
+        "capa_s": 0.55,
+        "formato": "chove_onde",
+        "turno": "manha"
+      }
+    },
+    {
+      "media_id": "18083059286777498",
+      "window": "72h",
+      "age_hours": 92.67,
+      "collected_at": "2027-01-01T21:43:44.871045+00:00",
+      "metrics": {
+        "reach": 120,
+        "shares": 1,
+        "saved": 0,
+        "likes": 1,
+        "comments": 0,
+        "shares_per_1000_reached": 8.33,
+        "views": 140,
+        "follows": null,
+        "ig_reels_avg_watch_time": 5956,
+        "ig_reels_video_view_total_time": 702867,
+        "reels_skip_rate": 67.8,
+        "likes_per_1000_reached": 8.33,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      }
     }
   ],
   "status": "ok",
   "errors": [],
-  "updated_at": "2026-12-31T21:26:21.925433+00:00",
+  "updated_at": "2027-01-01T21:43:44.871045+00:00",
   "account": "previsaoba",
   "comparacao_semanal_ganchos": [
     {
@@ -4281,11 +4667,11 @@
       "interpretacao": "comparacao descritiva",
       "indicadores": {
         "shares_per_1000_reached": {
-          "mediana": 1.66,
+          "mediana": 0.0,
           "n": 6
         },
         "likes_per_1000_reached": {
-          "mediana": 22.26,
+          "mediana": 20.84,
           "n": 6
         },
         "saved_per_1000_reached": {
@@ -4293,11 +4679,11 @@
           "n": 6
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 8188.5,
+          "mediana": 7389.5,
           "n": 6
         },
         "reels_skip_rate": {
-          "mediana": 55.6,
+          "mediana": 55.35,
           "n": 6
         }
       }
@@ -4311,23 +4697,23 @@
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
-          "mediana": 4.56,
+          "mediana": 2.92,
           "n": 4
         },
         "likes_per_1000_reached": {
-          "mediana": 23.82,
+          "mediana": 22.97,
           "n": 4
         },
         "saved_per_1000_reached": {
-          "mediana": 1.55,
+          "mediana": 0.57,
           "n": 4
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 9843.5,
+          "mediana": 8183.0,
           "n": 4
         },
         "reels_skip_rate": {
-          "mediana": 53.95,
+          "mediana": 55.35,
           "n": 4
         }
       }
@@ -4345,7 +4731,7 @@
           "n": 6
         },
         "likes_per_1000_reached": {
-          "mediana": 17.68,
+          "mediana": 20.19,
           "n": 6
         },
         "saved_per_1000_reached": {
@@ -4375,7 +4761,7 @@
           "n": 4
         },
         "likes_per_1000_reached": {
-          "mediana": 17.28,
+          "mediana": 20.06,
           "n": 4
         },
         "saved_per_1000_reached": {
@@ -4383,11 +4769,11 @@
           "n": 4
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 6292.0,
+          "mediana": 7527.5,
           "n": 4
         },
         "reels_skip_rate": {
-          "mediana": 60.5,
+          "mediana": 57.85,
           "n": 4
         }
       }
