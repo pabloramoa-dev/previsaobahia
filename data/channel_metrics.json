@@ -4651,11 +4651,181 @@
           "follows"
         ]
       }
+    },
+    {
+      "media_id": "18134956069876863",
+      "window": "24h",
+      "age_hours": 29.52,
+      "collected_at": "2027-01-02T20:08:21.387475+00:00",
+      "metrics": {
+        "reach": 119,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 127,
+        "follows": null,
+        "ig_reels_avg_watch_time": 37903,
+        "ig_reels_video_view_total_time": 4510533,
+        "reels_skip_rate": 51.7,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      }
+    },
+    {
+      "media_id": "17883093816573587",
+      "window": "24h",
+      "age_hours": 35.12,
+      "collected_at": "2027-01-02T20:08:21.387475+00:00",
+      "metrics": {
+        "reach": 168,
+        "shares": 0,
+        "saved": 0,
+        "likes": 1,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 182,
+        "follows": null,
+        "ig_reels_avg_watch_time": 3548,
+        "ig_reels_video_view_total_time": 596090,
+        "reels_skip_rate": 70.8,
+        "likes_per_1000_reached": 5.95,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Em Paratinga, máxima de 38 graus.",
+        "tema": "calor",
+        "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+        "duracao_s": 17.08,
+        "capa_s": 0.55,
+        "formato": "chove_onde",
+        "turno": "manha"
+      }
+    },
+    {
+      "media_id": "17875923423638132",
+      "window": "24h",
+      "age_hours": 45.32,
+      "collected_at": "2027-01-02T20:08:21.387475+00:00",
+      "metrics": {
+        "reach": 107,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 118,
+        "follows": null,
+        "ig_reels_avg_watch_time": 4298,
+        "ig_reels_video_view_total_time": 464290,
+        "reels_skip_rate": 63.9,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      }
+    },
+    {
+      "media_id": "18134882032871093",
+      "window": "72h",
+      "age_hours": 75.21,
+      "collected_at": "2027-01-02T20:08:21.387475+00:00",
+      "metrics": {
+        "reach": 112,
+        "shares": 0,
+        "saved": 0,
+        "likes": 5,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 124,
+        "follows": null,
+        "ig_reels_avg_watch_time": 5388,
+        "ig_reels_video_view_total_time": 625068,
+        "reels_skip_rate": 68.1,
+        "likes_per_1000_reached": 44.64,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      }
+    },
+    {
+      "media_id": "18082485563729565",
+      "window": "72h",
+      "age_hours": 75.85,
+      "collected_at": "2027-01-02T20:08:21.387475+00:00",
+      "metrics": {
+        "reach": 103,
+        "shares": 0,
+        "saved": 0,
+        "likes": 1,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "views": 123,
+        "follows": null,
+        "ig_reels_avg_watch_time": 6278,
+        "ig_reels_video_view_total_time": 678045,
+        "reels_skip_rate": 66.4,
+        "likes_per_1000_reached": 9.71,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      }
+    },
+    {
+      "media_id": "18103727195108049",
+      "window": "72h",
+      "age_hours": 83.13,
+      "collected_at": "2027-01-02T20:08:21.387475+00:00",
+      "metrics": {
+        "reach": 173,
+        "shares": 0,
+        "saved": 0,
+        "likes": 2,
+        "comments": 4,
+        "shares_per_1000_reached": 0.0,
+        "views": 208,
+        "follows": null,
+        "ig_reels_avg_watch_time": 5079,
+        "ig_reels_video_view_total_time": 924458,
+        "reels_skip_rate": 69.6,
+        "likes_per_1000_reached": 11.56,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ]
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Em Juazeiro, máxima de 38 graus.",
+        "tema": "calor",
+        "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+        "duracao_s": 19.17,
+        "capa_s": 0.55,
+        "formato": "chove_onde",
+        "turno": "manha"
+      }
     }
   ],
   "status": "ok",
   "errors": [],
-  "updated_at": "2027-01-01T21:43:44.871045+00:00",
+  "updated_at": "2027-01-02T20:08:21.387475+00:00",
   "account": "previsaoba",
   "comparacao_semanal_ganchos": [
     {
@@ -4731,7 +4901,7 @@
           "n": 6
         },
         "likes_per_1000_reached": {
-          "mediana": 20.19,
+          "mediana": 15.64,
           "n": 6
         },
         "saved_per_1000_reached": {
@@ -4739,11 +4909,11 @@
           "n": 6
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 6303.0,
+          "mediana": 5268.0,
           "n": 6
         },
         "reels_skip_rate": {
-          "mediana": 60.55,
+          "mediana": 63.35,
           "n": 6
         }
       }
@@ -4761,7 +4931,7 @@
           "n": 4
         },
         "likes_per_1000_reached": {
-          "mediana": 20.06,
+          "mediana": 15.54,
           "n": 4
         },
         "saved_per_1000_reached": {
@@ -4769,11 +4939,11 @@
           "n": 4
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 7527.5,
+          "mediana": 6292.0,
           "n": 4
         },
         "reels_skip_rate": {
-          "mediana": 57.85,
+          "mediana": 60.5,
           "n": 4
         }
       }
